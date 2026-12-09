@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./assets/banner-en.svg" alt="Kwon Leegun" width="100%">
+<img src="./assets/banner.svg" alt="Leegun Kwon" width="100%">
 
 [한국어](./README.md) · [日本語](./README.ja.md) · **English**
 
@@ -122,6 +122,7 @@ CS @ Hansung University · Exchange at Kyoto Prefectural University (2027) · Ai
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
+![Claude Code](https://img.shields.io/badge/Claude_Code-D97757?style=flat-square&logo=claude&logoColor=white)
 ![Gemini](https://img.shields.io/badge/Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
 ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
