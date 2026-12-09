@@ -1,127 +1,142 @@
 <div align="center">
 
-# クォン・イゴン / Kwon Leegun
+<img src="./assets/banner.svg" alt="クォン・イゴン / Kwon Leegun" width="100%">
 
-韓国と日本のあいだで働く人のためのツールを作っています。<br>
-I build tools for people working between Korea and Japan.<br>
-한국과 일본 사이에서 일하는 사람을 위한 도구를 만듭니다.
+**日本語** · [English](./README.en.md) · [한국어](./README.ko.md)
 
-[![Email](https://img.shields.io/badge/Email-hkys1223%40gmail.com-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:hkys1223@gmail.com)
-[![GitHub](https://img.shields.io/badge/GitHub-2daKaizen--gun-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/2daKaizen-gun)
+[![Email](https://img.shields.io/badge/hkys1223%40gmail.com-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:hkys1223@gmail.com)
 ![JLPT](https://img.shields.io/badge/JLPT-N2-E60012?style=flat-square)
 ![Location](https://img.shields.io/badge/Seoul_→_Kyoto_2027-4285F4?style=flat-square&logo=googlemaps&logoColor=white)
 
 </div>
 
-## About
+## 自己紹介
 
-- 漢城大学（ソウル）コンピュータ工学科 在学中<br>CS student at Hansung University, Seoul
-- 2027年から京都府立大学へ交換留学予定。卒業後は日本で働きたいと考えています<br>Exchange student at Kyoto Prefectural University from 2027, planning to work in Japan
-- AI とフルスタック開発が中心です<br>Mainly AI and full-stack development
+韓国と日本のあいだで働く人のためのツールを作っています。
+
+- 漢城大学（ソウル）コンピュータ工学科 在学中
+- 2027年から京都府立大学へ交換留学。卒業後は日本で働きたいと考えています
+- AI とフルスタック開発が中心です
 - 日本語 JLPT N2 ・ English ・ 한국어（母語）
 
-日本語を勉強する中で不便だったこと（敬語のメール、祝日のずれ、単語の整理など）を、そのままプロジェクトにしてきました。<br>
-Most of these projects started from small problems I ran into while learning Japanese.
+日本語を勉強する中で不便だったこと（敬語のメール、祝日のずれ、単語の整理など）を、そのままプロジェクトにしてきました。
 
-## 受賞歴 / Awards
+## 制作物
 
-- **2026.11** 企業連携キャップストーンデザイン（기업연계캡스톤디자인）人気賞 ・ バックエンド担当<br>Industry-Linked Capstone Design, Popularity Award (Backend)
-- **2026.09** 工学コンテスト（공학경진대회）参加賞 ・ フロントエンド担当<br>Engineering Competition, Participation Award (Frontend)
+<sub>以下はすべて個人開発です。</sub>
 
-## Projects
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://kotona-web.vercel.app"><img src="./assets/kotona.png" alt="KOTONA"></a>
+<h3>KOTONA</h3>
+ビジネス日本語の文から敬語の丁寧さと遠回しな断り（本音と建前）を読み取り、返信案を3パターン提案します。
+<ul>
+<li>AI の判定を形態素解析のルールで検査し、厳しい方を表示。断りの見逃しは 0 件</li>
+<li>ラベル付きの例文 153 件と、ルール調整に使っていない新しい文で精度を確認</li>
+<li>テスト：バックエンド 335 件、フロント 188 件 + E2E 16 件</li>
+</ul>
+<code>Java</code> <code>Spring Boot</code> <code>Next.js</code> <code>Gemini</code> <code>MySQL</code> <code>Docker</code><br><br>
+<a href="https://kotona-web.vercel.app">Demo</a> · <a href="https://github.com/2daKaizen-gun/kotona-web">kotona-web</a> · <sub>バックエンドは非公開</sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://pale-blue-code.vercel.app"><img src="./assets/pale-blue-code.png" alt="Pale Blue Code"></a>
+<h3>Pale Blue Code</h3>
+NASA TESS 衛星の公開データから、まだカタログにない系外惑星を探す Web アプリです。
+<ul>
+<li>小さな恒星 328 個を調べ、シグナル 55 件はすべて観測装置のノイズ、候補は 0 件</li>
+<li>恒星ごとにどのサイズの惑星まで検出できたかも記録</li>
+<li>太陽系 3D・重力・ブラックホールの学習画面。テスト pytest 244 / vitest 250</li>
+</ul>
+<code>React</code> <code>Three.js</code> <code>GLSL</code> <code>FastAPI</code> <code>Python</code><br><br>
+<a href="https://pale-blue-code.vercel.app">Demo</a> · <a href="https://github.com/2daKaizen-gun/pale-blue-code">Repository</a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/2daKaizen-gun/sae"><img src="./assets/sae.png" alt="冴え"></a>
+<h3>冴え (Sae)</h3>
+90秒の反応時間テストで、その日の頭の冴えを 0–100 で記録する iOS アプリです。
+<ul>
+<li>描画の遅れが混ざらないよう、<code>CADisplayLink</code> と <code>UITouch.timestamp</code> で計測</li>
+<li>スコアは元の測定値から計算をたどれる設計</li>
+<li>日本語・英語・韓国語に対応。テスト 96 件</li>
+</ul>
+<code>Swift</code> <code>SwiftUI</code> <code>SwiftData</code> <code>HealthKit</code><br><br>
+<a href="https://github.com/2daKaizen-gun/sae">Repository</a>
+</td>
+<td width="50%" valign="top">
+<a href="https://jp-kr-schedule-bridge.vercel.app"><img src="./assets/schedule-bridge.png" alt="JP-KR Schedule Bridge"></a>
+<h3>JP-KR Schedule Bridge</h3>
+韓国と日本の祝日を並べて表示し、Gemini でビジネスメールの下書きを作るカレンダーです。
+<ul>
+<li>片方の国だけが休みの日をハイライト</li>
+<li>メールは3つのトーン（丁寧・至急・お詫び）で作成</li>
+<li>Lighthouse（デスクトップ）4 項目すべて 100</li>
+</ul>
+<code>Next.js</code> <code>TypeScript</code> <code>Gemini</code> <code>Playwright</code><br><br>
+<a href="https://jp-kr-schedule-bridge.vercel.app">Demo</a> · <a href="https://github.com/2daKaizen-gun/jp-kr-schedule-bridge">Repository</a>
+</td>
+</tr>
+</table>
 
-### KOTONA
+**その他**
 
-ビジネス日本語の文章を入力すると、敬語の丁寧さや遠回しな断り（本音と建前）を判定し、返信案を3パターン提案するアプリです。<br>
-Analyzes Japanese business messages for politeness and indirect refusals, and suggests three reply options.
-
-- `Java` `Spring Boot` `Next.js` `TypeScript` `Gemini` `MySQL` `Docker`
-- 形態素解析（Kuromoji）のルールと Gemini の判定を組み合わせ、ラベル付きの例文 41 件で精度を確認しています。Gemini の出力は JSON スキーマで固定
-- テスト：バックエンド 265 件、フロントエンド 175 件 + E2E 12 件（CI で毎回実行）
-- [Demo](https://kotona-web.vercel.app)（サンプルデータで動くデモ版） ・ [kotona-analyzer](https://github.com/2daKaizen-gun/kotona-analyzer) ・ [kotona-web](https://github.com/2daKaizen-gun/kotona-web)
-
-### Pale Blue Code
-
-NASA TESS 衛星の公開データから、まだカタログにない系外惑星を探すアプリです。太陽系の 3D 表示や重力シミュレーションなど、学習用の画面もあります。<br>
-Searches public TESS data for uncatalogued exoplanets, with 3D and simulation views for learning.
-
-- `React` `TypeScript` `Three.js` `GLSL` `D3.js` `FastAPI` `Python` `lightkurve`
-- TESS セクター 102–106 の小さな恒星 328 個を調べた結果、目立つシグナル 55 件はすべて観測装置由来のノイズで、惑星候補は 0 件でした。恒星ごとにどのサイズまで検出できたかも合わせて記録しています
-- テスト：pytest 244 件、vitest 250 件
-- [Demo](https://pale-blue-code.vercel.app)（フロントエンドのみ常時公開） ・ [Repository](https://github.com/2daKaizen-gun/pale-blue-code)
-
-### 冴え (Sae)
-
-90秒の反応時間テスト（PVT）で、その日の頭の冴えを 0–100 で記録する iOS アプリです。ウェアラブル端末は使いません。<br>
-An iOS app that turns a 90-second reaction-time test into a daily alertness score. No wearable needed.
-
-- `Swift` `SwiftUI` `SwiftData` `HealthKit` `CoreMotion` ・ 日本語 / English / 한국어
-- 刺激の表示時刻は `CADisplayLink`、タップは `UITouch.timestamp` から取り、描画の遅れが反応時間に混ざらないようにしました
-- スコアは元の測定値から計算をたどれるようにしています。テスト 96 件
-- [Repository](https://github.com/2daKaizen-gun/sae)
-
-## その他 / Other
-
-| Project | 内容 / What | Stack |
+| | 内容 | Stack |
 |---|---|---|
-| [SkyWear](https://github.com/2daKaizen-gun/skywear) | 韓国と日本の気温差から、旅行の服装を8段階で提案する Android アプリ<br>Outfit suggestions from the KR–JP temperature gap | `Kotlin` `Jetpack Compose` `Hilt` `Room` |
-| [JP-KR Schedule Bridge](https://github.com/2daKaizen-gun/jp-kr-schedule-bridge) | 韓日の祝日を並べて表示し、Gemini でビジネスメールの下書きを作成（[Demo](https://jp-kr-schedule-bridge.vercel.app)）<br>KR/JP holiday calendar with Gemini email drafts | `Next.js` `TypeScript` `Gemini` |
-| [JP-Dictionary-Bot](https://github.com/2daKaizen-gun/jp-dict-bot) | 単語を入れると JLPT レベルや IT・ビジネスの例文を付けて Notion に保存<br>Japanese vocabulary notes, synced to Notion | `Python` `Streamlit` `Gemini` `Notion API` |
-| [survey-auto-summarizer](https://github.com/2daKaizen-gun/survey-auto-summarizer) | 大学の国際交流プログラムのアンケート（多言語）を集計・要約<br>Summarizes multilingual survey responses from Google Sheets | `Python` `Pandas` `Gemini` `Sheets API` |
+| [SkyWear](https://github.com/2daKaizen-gun/skywear) | 韓国と日本の気温差から、旅行の服装を8段階で提案する Android アプリ | `Kotlin` `Jetpack Compose` `Room` |
+| [JP-Dictionary-Bot](https://github.com/2daKaizen-gun/jp-dict-bot) | 単語を入れると JLPT レベルや例文を付けて Notion に保存 | `Python` `Streamlit` `Gemini` |
+| [survey-auto-summarizer](https://github.com/2daKaizen-gun/survey-auto-summarizer) | 多言語のアンケート回答を Gemini で要約し、スプレッドシートに書き戻す | `Python` `Pandas` `Sheets API` |
 
-## Tech Stack
+## 受賞歴
 
-**Language**
+- **2026.11**　企業連携キャップストーンデザイン（기업연계캡스톤디자인） **人気賞** — <sub>BUTILL ・ バックエンド担当</sub>
+- **2026.09**　工学コンテスト（공학경진대회） **参加賞・入賞** — <sub>SafeFam ・ フロントエンド担当</sub>
+
+<sub>受賞したチームプロジェクトは [yigun03](https://github.com/yigun03) にまとめています。</sub>
+
+## 技術的な課題
+
+<details>
+<summary><b>「〜かねる」を単語ではなく文の形で読む</b> ・ KOTONA</summary>
+<br>
+
+- **問題** 「判断いたしかねます」のような保留の表現まで、ルールが「断り」（いちばん重い判定）と読んでいました。
+- **原因** 「〜かねる」が付いていれば、前に何があっても断りとして数えていました。
+- **解決** 「判断・回答・決定」などの後の「〜かねる」は保留、「お引き受けいたしかねます」のような形は断りのまま、と前の語で分けました。
+- **結果** その後に新しく書いた 16 文でも誤警報は 0 件でした。
+
+</details>
+
+<details>
+<summary><b>改善する前に、ルールが実際に何を変えているかを測る</b> ・ KOTONA</summary>
+<br>
+
+- **問題** ルールが新しい文の断りを 3〜7 割しか拾えず、ルールの改善を続けるべきか迷っていました。
+- **測定** ラベル付きの 153 文で、AI がラベルより甘く読んだ文、それをルールが補った文、ルールのせいで厳しくなった文を数えるテストを作りました。
+- **結果** AI が甘く読んだのは 2 件、ルールが補ったのは 1 件、ルールのせいで厳しくなったのは 0 件。今の AI ではルールを直しても画面の判定はほとんど変わらないので、先にラベルのネイティブチェックを進めることにしました。
+
+</details>
+
+## 技術スタック
+
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![Java](https://img.shields.io/badge/Java-007396?style=flat-square&logo=openjdk&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logo=kotlin&logoColor=white)
 ![Swift](https://img.shields.io/badge/Swift-F05138?style=flat-square&logo=swift&logoColor=white)
-
-**Frontend**
 ![React](https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black)
 ![Next.js](https://img.shields.io/badge/Next.js-000?style=flat-square&logo=nextdotjs&logoColor=white)
-![Three.js](https://img.shields.io/badge/Three.js-000?style=flat-square&logo=threedotjs&logoColor=white)
-![D3.js](https://img.shields.io/badge/D3.js-F9A03C?style=flat-square&logo=d3dotjs&logoColor=white)
-![Tailwind](https://img.shields.io/badge/Tailwind-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
-
-**Backend / DB**
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
-![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=flat-square&logo=firebase&logoColor=black)
-
-**Mobile**
-![Android](https://img.shields.io/badge/Android-3DDC84?style=flat-square&logo=android&logoColor=white)
-![Jetpack Compose](https://img.shields.io/badge/Jetpack_Compose-4285F4?style=flat-square&logo=jetpackcompose&logoColor=white)
-![SwiftUI](https://img.shields.io/badge/SwiftUI-F05138?style=flat-square&logo=swift&logoColor=white)
-
-**AI / Data**
 ![Gemini](https://img.shields.io/badge/Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white)
-![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white)
-![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white)
-
-**Infra / Tools**
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-![AWS](https://img.shields.io/badge/AWS_EC2-232F3E?style=flat-square&logo=amazonwebservices&logoColor=white)
-![Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
-![Vercel](https://img.shields.io/badge/Vercel-000?style=flat-square&logo=vercel&logoColor=white)
-![Claude Code](https://img.shields.io/badge/Claude_Code-D97757?style=flat-square&logo=claude&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
 
-**Testing**
-![Vitest](https://img.shields.io/badge/Vitest-6E9F18?style=flat-square&logo=vitest&logoColor=white)
-![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=flat-square&logo=playwright&logoColor=white)
-![pytest](https://img.shields.io/badge/pytest-0A9EDC?style=flat-square&logo=pytest&logoColor=white)
-![JUnit5](https://img.shields.io/badge/JUnit5-25A162?style=flat-square&logo=junit5&logoColor=white)
-
-## Activity
+## アクティビティ
 
 <div align="center">
-
 <img src="./profile-3d-contrib/profile-season-animate.svg" alt="3D contribution calendar" width="100%">
-
-<br>
-
 <img src="./github-metrics.svg" alt="GitHub metrics" width="100%">
-
 </div>
