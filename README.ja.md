@@ -8,99 +8,105 @@
 ![JLPT](https://img.shields.io/badge/JLPT-N2-E60012?style=flat-square)
 ![Location](https://img.shields.io/badge/Seoul_→_Kyoto_2027-4285F4?style=flat-square&logo=googlemaps&logoColor=white)
 
+漢城大学 コンピュータ工学科 · 2027 京都府立大学 交換留学予定 · 日本での就職を準備中
+
 </div>
 
-## 自己紹介
-
-はじめまして。漢城大学（ソウル）でコンピュータ工学を勉強しているクォン・イゴンです。
-
-2027年から京都府立大学に交換留学し、卒業後は日本で働きたいと思っています。
-日本語（JLPT N2）を勉強していると、敬語のメールや、韓国と日本の祝日の違い、単語の整理などで困ることが多くて、それを一つずつ自分で作って解決してきました。
-主に AI を使った Web サービスとバックエンドを作っていて、必要なときは iOS や Android のアプリも作ります。
-
-## 作ったもの
-
-<sub>以下はすべて一人で作ったものです。</sub>
+## プロジェクト
 
 <table>
 <tr>
 <td width="50%" valign="top">
 <a href="https://kotona-web.vercel.app"><img src="./assets/kotona.png" alt="KOTONA"></a>
-<h3>KOTONA</h3>
-日本語のビジネスメールから「検討します」のような遠回しな断りを見つけ、敬語の丁寧さを点数で表示するサービスです。返信も3つのトーンで作ります。
-<br><br>
-AI の判定を形態素解析のルールでもう一度確かめて、より慎重な方を表示します。例文 153 件で今も精度を確かめています。
-<br><br>
+<h3>KOTONA <sub><code>個人開発</code></sub></h3>
+<b>ビジネス日本語メール分析サービス</b>
+<ul>
+<li>「検討します」のような遠回しな断りを検出</li>
+<li>敬語の丁寧さを点数化、3つのトーンで返信案を生成</li>
+<li>AI の判定を形態素解析ルールで再検証</li>
+</ul>
 <code>Java</code> <code>Spring Boot</code> <code>Next.js</code> <code>Gemini</code> <code>MySQL</code><br><br>
-<a href="https://kotona-web.vercel.app">デモ</a> · <a href="https://github.com/2daKaizen-gun/kotona-web">フロントエンド</a> · <sub>バックエンドは非公開</sub>
+<a href="https://kotona-web.vercel.app">Demo</a> · <a href="https://github.com/2daKaizen-gun/kotona-web">Frontend</a> · <sub>Backend 非公開</sub>
 </td>
 <td width="50%" valign="top">
 <a href="https://pale-blue-code.vercel.app"><img src="./assets/pale-blue-code.png" alt="Pale Blue Code"></a>
-<h3>Pale Blue Code</h3>
-子どもの頃の夢が宇宙科学者だったので作ったプロジェクトです。NASA TESS 衛星のデータから、まだ誰も登録していない系外惑星を探しました。
-<br><br>
-恒星 328 個を調べて、結果は 0 個でした。その代わり、恒星ごとにどの大きさの惑星までなら「ない」と言えるかを記録しています。太陽系・重力・ブラックホールを触って学べる画面もあります。
-<br><br>
+<h3>Pale Blue Code <sub><code>個人開発</code></sub></h3>
+<b>NASA TESS データによる系外惑星探索</b>
+<ul>
+<li>未登録の恒星 328 個を探索、シグナル 55 件をすべてノイズと判定</li>
+<li>恒星ごとに検出可能な最小の惑星サイズを記録</li>
+<li>太陽系・重力・ブラックホールの 3D シミュレーション</li>
+</ul>
 <code>React</code> <code>Three.js</code> <code>GLSL</code> <code>FastAPI</code> <code>Python</code><br><br>
-<a href="https://pale-blue-code.vercel.app">デモ</a> · <a href="https://github.com/2daKaizen-gun/pale-blue-code">リポジトリ</a>
+<a href="https://pale-blue-code.vercel.app">Demo</a> · <a href="https://github.com/2daKaizen-gun/pale-blue-code">Repo</a>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 <a href="https://github.com/2daKaizen-gun/sae"><img src="./assets/sae.png" alt="冴え"></a>
-<h3>冴え (Sae)</h3>
-画面に合図が出たらタップする 90 秒の反応時間テストで、その日の頭の冴えを 0〜100 点で記録する iOS アプリです。
-<br><br>
-反応時間は数ミリ秒の差が大事なので、画面の描画の遅れが混ざらないように測ることに一番気を使いました。日本語・韓国語・英語に対応しています。
-<br><br>
+<h3>冴え (Sae) <sub><code>個人開発</code></sub></h3>
+<b>反応時間で覚醒度を測る iOS アプリ</b>
+<ul>
+<li>90 秒の反応時間テスト（PVT）、0〜100 点で記録</li>
+<li>描画の遅れを除いたミリ秒単位の計測</li>
+<li>日本語・韓国語・英語に対応</li>
+</ul>
 <code>Swift</code> <code>SwiftUI</code> <code>SwiftData</code> <code>HealthKit</code><br><br>
-<a href="https://github.com/2daKaizen-gun/sae">リポジトリ</a>
+<a href="https://github.com/2daKaizen-gun/sae">Repo</a>
 </td>
 <td width="50%" valign="top">
 <a href="https://jp-kr-schedule-bridge.vercel.app"><img src="./assets/schedule-bridge.png" alt="JP-KR Schedule Bridge"></a>
-<h3>JP-KR Schedule Bridge</h3>
-韓国と日本の祝日を並べて表示するカレンダーです。相手の国だけが休みの日がすぐ分かり、予定に合わせたビジネスメールの下書きを Gemini で作れます。
-<br><br>
-ゴールデンウィークや秋夕（チュソク）のように片方だけが連休のときに連絡して、返事が来ないということを減らしたくて作りました。
-<br><br>
+<h3>JP-KR Schedule Bridge <sub><code>個人開発</code></sub></h3>
+<b>韓日の祝日比較カレンダー</b>
+<ul>
+<li>片方の国だけが休みの日をハイライト</li>
+<li>予定に合わせたビジネスメールの下書きを生成（Gemini）</li>
+<li>Lighthouse デスクトップ 4 項目 100 点</li>
+</ul>
 <code>Next.js</code> <code>TypeScript</code> <code>Gemini</code> <code>Playwright</code><br><br>
-<a href="https://jp-kr-schedule-bridge.vercel.app">デモ</a> · <a href="https://github.com/2daKaizen-gun/jp-kr-schedule-bridge">リポジトリ</a>
+<a href="https://jp-kr-schedule-bridge.vercel.app">Demo</a> · <a href="https://github.com/2daKaizen-gun/jp-kr-schedule-bridge">Repo</a>
 </td>
 </tr>
 </table>
 
-ほかにも、こんなものを作りました。
+### その他
 
-- [SkyWear](https://github.com/2daKaizen-gun/skywear)：韓国と日本の天気を比べて、旅行で何を着ればいいかを教えてくれる Android アプリ（Kotlin, Jetpack Compose）
-- [JP-Dictionary-Bot](https://github.com/2daKaizen-gun/jp-dict-bot)：日本語の単語を入れると、意味・JLPT レベル・例文を付けて Notion にまとめるツール（Python, Streamlit）
-- [survey-auto-summarizer](https://github.com/2daKaizen-gun/survey-auto-summarizer)：大学の国際交流イベントのアンケートを Gemini で要約するスクリプト（Python）
+| プロジェクト | 概要 | 技術 |
+|---|---|---|
+| [SkyWear](https://github.com/2daKaizen-gun/skywear) | 韓日の気温差から旅行の服装を提案する Android アプリ | `Kotlin` `Jetpack Compose` |
+| [JP-Dictionary-Bot](https://github.com/2daKaizen-gun/jp-dict-bot) | 日本語の単語を分析し Notion に自動で整理 | `Python` `Streamlit` `Gemini` |
+| [survey-auto-summarizer](https://github.com/2daKaizen-gun/survey-auto-summarizer) | 国際交流イベントの多言語アンケートを要約 | `Python` `Gemini` `Sheets API` |
 
 ## 受賞
 
-- 2026年11月　企業連携キャップストーンデザイン（기업연계캡스톤디자인）**人気賞**（BUTILL、バックエンド担当）
-- 2026年9月　工学コンテスト（공학경진대회）**参加賞・入賞**（SafeFam、フロントエンド担当）
+| 時期 | 大会 | 結果 | プロジェクト · 担当 |
+|---|---|---|---|
+| 2026.11 | 企業連携キャップストーンデザイン | **人気賞** | BUTILL · バックエンド |
+| 2026.09 | 工学コンテスト | **参加賞・入賞** | SafeFam · フロントエンド |
 
-チームで作ったプロジェクトは [yigun03](https://github.com/yigun03) のアカウントにあります。
+<sub>チームプロジェクト → [@yigun03](https://github.com/yigun03)</sub>
 
-## 作りながら考えたこと
+## トラブルシューティング
 
 <details>
-<summary><b>KOTONA：「〜かねる」をすべて断りと読んでいた問題</b></summary>
+<summary><b>KOTONA</b> · 「〜かねる」の保留表現を断りと誤判定</summary>
 <br>
 
-「判断いたしかねます」は「まだ判断できない」という保留に近いのに、ルールは「〜かねる」だけを見て、いちばん強い断りと判定していました。
-そこで、前に来る言葉を見るように変えました。判断・回答・決定などの後なら保留、「お引き受けいたしかねます」のように依頼を断る形はそのまま断りとして扱います。
-直した後に新しく書いた 16 文で確かめたときも、誤った警告はありませんでした。
+- 「判断いたしかねます」（判断の保留）を最も強い断りと判定
+- 原因：「〜かねる」の前の語に関係なく、すべて断りとして処理
+- 対応：前の語で区別（判断・回答・決定 → 保留、お引き受け → 断り）
+- 結果：修正後の新しい 16 文で誤警報 0 件
 
 </details>
 
 <details>
-<summary><b>KOTONA：ルールをもっと直すか、先に測ってから決める</b></summary>
+<summary><b>KOTONA</b> · ルール改善の優先度を判断</summary>
 <br>
 
-ルールが初めて見る文の断りを半分くらいしか拾えず、ルールを直し続けるべきか迷っていました。
-その前に、ルールが実際に画面の結果をどれだけ変えているかを数えてみました。例文 153 件のうち、AI が甘く読んだのは 2 件、そのうちルールが拾えたのは 1 件でした。
-今の AI では、ルールをこれ以上直してもユーザーが見る結果はほとんど変わらないということなので、ルールより先に、例文の正解をネイティブにチェックしてもらうことにしました。
+- 新しい文での断りの検出率が半分程度で、ルール改善を続けるか検討
+- ルールが最終判定に与える影響を測るテストを作成（例文 153 件）
+- 結果：AI の見逃し 2 件のうちルールで補えたのは 1 件 → 改善効果は小さい
+- ルール改善より、例文の正解のネイティブチェックを優先
 
 </details>
 

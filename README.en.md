@@ -8,103 +8,109 @@
 ![JLPT](https://img.shields.io/badge/JLPT-N2-E60012?style=flat-square)
 ![Location](https://img.shields.io/badge/Seoul_→_Kyoto_2027-4285F4?style=flat-square&logo=googlemaps&logoColor=white)
 
+CS @ Hansung University · Exchange at Kyoto Prefectural University (2027) · Aiming to work in Japan
+
 </div>
 
-## About
-
-Hi, I'm Kwon Leegun, a computer engineering student at Hansung University in Seoul.
-
-I'm going to Kyoto Prefectural University as an exchange student in 2027, and I want to work in Japan after I graduate.
-While learning Japanese (JLPT N2) I kept running into small problems: writing keigo emails, matching holidays between the two countries, keeping my vocabulary notes in order. Most of what's here started as me fixing one of those.
-I mostly build web services and backends with AI in them, and iOS or Android apps when a project needs one.
-
-## What I've built
-
-<sub>All of these are solo projects.</sub>
+## Projects
 
 <table>
 <tr>
 <td width="50%" valign="top">
 <a href="https://kotona-web.vercel.app"><img src="./assets/kotona.png" alt="KOTONA"></a>
-<h3>KOTONA</h3>
-Finds indirect refusals like 「検討します」 ("we'll consider it") in Japanese business emails, scores how polite the keigo is, and writes replies in three tones.
-<br><br>
-The AI's judgement is double-checked with morphology-based rules, and the more cautious of the two is shown. I'm still checking it against 153 example sentences.
-<br><br>
+<h3>KOTONA <sub><code>Solo</code></sub></h3>
+<b>Japanese business email analyzer</b>
+<ul>
+<li>Detects indirect refusals like 「検討します」</li>
+<li>Keigo politeness score, replies in three tones</li>
+<li>AI judgement re-checked with morphology-based rules</li>
+</ul>
 <code>Java</code> <code>Spring Boot</code> <code>Next.js</code> <code>Gemini</code> <code>MySQL</code><br><br>
-<a href="https://kotona-web.vercel.app">Demo</a> · <a href="https://github.com/2daKaizen-gun/kotona-web">Frontend</a> · <sub>backend is private</sub>
+<a href="https://kotona-web.vercel.app">Demo</a> · <a href="https://github.com/2daKaizen-gun/kotona-web">Frontend</a> · <sub>Backend private</sub>
 </td>
 <td width="50%" valign="top">
 <a href="https://pale-blue-code.vercel.app"><img src="./assets/pale-blue-code.png" alt="Pale Blue Code"></a>
-<h3>Pale Blue Code</h3>
-I wanted to be a space scientist as a kid, so I built this. It searches NASA TESS data for exoplanets nobody has catalogued yet.
-<br><br>
-I went through 328 stars and found zero. What I did get is a record of how small a planet each star could rule out. There are also pages where you can play with the solar system, gravity and a black hole.
-<br><br>
+<h3>Pale Blue Code <sub><code>Solo</code></sub></h3>
+<b>Exoplanet search on NASA TESS data</b>
+<ul>
+<li>328 uncatalogued stars searched, all 55 signals identified as noise</li>
+<li>Smallest detectable planet size recorded per star</li>
+<li>3D simulations of the solar system, gravity and a black hole</li>
+</ul>
 <code>React</code> <code>Three.js</code> <code>GLSL</code> <code>FastAPI</code> <code>Python</code><br><br>
-<a href="https://pale-blue-code.vercel.app">Demo</a> · <a href="https://github.com/2daKaizen-gun/pale-blue-code">Repository</a>
+<a href="https://pale-blue-code.vercel.app">Demo</a> · <a href="https://github.com/2daKaizen-gun/pale-blue-code">Repo</a>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 <a href="https://github.com/2daKaizen-gun/sae"><img src="./assets/sae.png" alt="冴え"></a>
-<h3>冴え (Sae)</h3>
-An iOS app with a 90-second reaction test (tap when the signal appears) that records how sharp you are today as a score from 0 to 100.
-<br><br>
-A few milliseconds matter here, so most of my effort went into keeping screen-drawing delay out of the measurement. Korean, Japanese and English.
-<br><br>
+<h3>冴え (Sae) <sub><code>Solo</code></sub></h3>
+<b>Reaction-time alertness tracker for iOS</b>
+<ul>
+<li>90-second reaction test (PVT), daily score 0–100</li>
+<li>Millisecond timing with rendering delay excluded</li>
+<li>Korean, Japanese and English</li>
+</ul>
 <code>Swift</code> <code>SwiftUI</code> <code>SwiftData</code> <code>HealthKit</code><br><br>
-<a href="https://github.com/2daKaizen-gun/sae">Repository</a>
+<a href="https://github.com/2daKaizen-gun/sae">Repo</a>
 </td>
 <td width="50%" valign="top">
 <a href="https://jp-kr-schedule-bridge.vercel.app"><img src="./assets/schedule-bridge.png" alt="JP-KR Schedule Bridge"></a>
-<h3>JP-KR Schedule Bridge</h3>
-A calendar that shows Korean and Japanese holidays side by side, so you can see when only the other side is off, and drafts business emails for an event with Gemini.
-<br><br>
-I made it so fewer messages get sent into a long holiday on one side, like Golden Week or Chuseok, and then go unanswered.
-<br><br>
+<h3>JP-KR Schedule Bridge <sub><code>Solo</code></sub></h3>
+<b>Korea–Japan holiday calendar</b>
+<ul>
+<li>Highlights days off in only one country</li>
+<li>Business email drafts from events (Gemini)</li>
+<li>Lighthouse desktop: 100 in all four categories</li>
+</ul>
 <code>Next.js</code> <code>TypeScript</code> <code>Gemini</code> <code>Playwright</code><br><br>
-<a href="https://jp-kr-schedule-bridge.vercel.app">Demo</a> · <a href="https://github.com/2daKaizen-gun/jp-kr-schedule-bridge">Repository</a>
+<a href="https://jp-kr-schedule-bridge.vercel.app">Demo</a> · <a href="https://github.com/2daKaizen-gun/jp-kr-schedule-bridge">Repo</a>
 </td>
 </tr>
 </table>
 
-A few smaller ones:
+### Other
 
-- [SkyWear](https://github.com/2daKaizen-gun/skywear): an Android app that compares the weather in Korea and Japan and tells you what to wear on a trip (Kotlin, Jetpack Compose)
-- [JP-Dictionary-Bot](https://github.com/2daKaizen-gun/jp-dict-bot): type a Japanese word and it saves the meaning, JLPT level and an example to Notion (Python, Streamlit)
-- [survey-auto-summarizer](https://github.com/2daKaizen-gun/survey-auto-summarizer): summarizes a university exchange event survey with Gemini (Python)
+| Project | Description | Stack |
+|---|---|---|
+| [SkyWear](https://github.com/2daKaizen-gun/skywear) | Android app suggesting travel outfits from the KR–JP temperature gap | `Kotlin` `Jetpack Compose` |
+| [JP-Dictionary-Bot](https://github.com/2daKaizen-gun/jp-dict-bot) | Analyzes Japanese words and files them in Notion | `Python` `Streamlit` `Gemini` |
+| [survey-auto-summarizer](https://github.com/2daKaizen-gun/survey-auto-summarizer) | Summarizes a multilingual exchange-event survey | `Python` `Gemini` `Sheets API` |
 
 ## Awards
 
-- Nov 2026, Industry-Linked Capstone Design, **Popularity Award** (BUTILL, backend)
-- Sep 2026, Engineering Competition, **Participation Award / Prize** (SafeFam, frontend)
+| Date | Competition | Result | Project · Role |
+|---|---|---|---|
+| 2026.11 | Industry-Linked Capstone Design | **Popularity Award** | BUTILL · Backend |
+| 2026.09 | Engineering Competition | **Participation Award / Prize** | SafeFam · Frontend |
 
-Team projects are on my other account, [yigun03](https://github.com/yigun03).
+<sub>Team projects → [@yigun03](https://github.com/yigun03)</sub>
 
-## Things I had to think through
+## Troubleshooting
 
 <details>
-<summary><b>KOTONA: reading every 「〜かねる」 as a refusal</b></summary>
+<summary><b>KOTONA</b> · Deferrals with 「〜かねる」 misread as refusals</summary>
 <br>
 
-「判断いたしかねます」 is closer to "I can't decide yet", but the rules saw 「〜かねる」 and graded it as the strongest kind of refusal.
-So now they look at the word before it. After 判断, 回答 or 決定 it's a deferral; a form like 「お引き受けいたしかねます」, which turns down a request, is still a refusal.
-On 16 new sentences written after the fix, there were no false warnings.
+- 「判断いたしかねます」 (a deferral) graded as the strongest refusal
+- Cause: every 「〜かねる」 treated as a refusal regardless of the word before it
+- Fix: split by the preceding word (判断・回答・決定 → deferral, お引き受け → refusal)
+- Result: 0 false alarms on 16 new sentences after the fix
 
 </details>
 
 <details>
-<summary><b>KOTONA: measuring before deciding whether to keep fixing the rules</b></summary>
+<summary><b>KOTONA</b> · Deciding whether to keep improving the rules</summary>
 <br>
 
-The rules caught only about half of the refusals in sentences they hadn't seen, and I wasn't sure whether to keep working on them.
-First I counted how much the rules actually change what's on screen. Out of 153 sentences, the AI was too lenient on 2, and the rules caught 1 of those.
-With the current AI, better rules would barely change what users see, so I decided to get the example answers checked by a native speaker first.
+- Rules caught only about half of the refusals in new sentences
+- Wrote a test measuring the rules' effect on the final grade (153 sentences)
+- Result: of 2 cases the AI under-graded, the rules fixed 1 → little to gain
+- Prioritized native-speaker review of the labels over rule changes
 
 </details>
 
-## Tech stack
+## Tech Stack
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
