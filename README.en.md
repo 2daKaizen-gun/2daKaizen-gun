@@ -8,7 +8,7 @@
 ![JLPT](https://img.shields.io/badge/JLPT-N2-E60012?style=flat-square)
 ![Location](https://img.shields.io/badge/Seoul_→_Kyoto_2027-4285F4?style=flat-square&logo=googlemaps&logoColor=white)
 
-CS @ Hansung University · Exchange at Kyoto Prefectural University (2027) · Aiming to work in Japan
+Computer Engineering · Exchange at Kyoto Prefectural University (2027) · Aiming to work in Japan
 
 </div>
 
@@ -100,6 +100,28 @@ CS @ Hansung University · Exchange at Kyoto Prefectural University (2027) · Ai
 </details>
 
 <details>
+<summary><b>KOTONA</b> · All users sharing one rate limit</summary>
+<br>
+
+- The backend's 20-per-minute per-IP limit applied to everyone at once; one user spamming the button got others a 429
+- Cause: every request the backend saw came from the frontend server's IP
+- Fix: frontend forwards the real client IP in X-Forwarded-For; backend trusts it only on requests with a valid API key
+- Result: per-user limits, and the header can't be spoofed from outside to dodge them
+
+</details>
+
+<details>
+<summary><b>KOTONA</b> · Korean and English leaking into Japanese replies</summary>
+<br>
+
+- At Gemini thinking level low, replies mixed Korean and English into the Japanese; 2 of every 3 had to be discarded
+- Fix: thinking level high
+- Side effect: slower responses (20–30 s typical, 79 s observed) against a 90 s timeout
+- Follow-up: timeout raised to 110 s (inside the 120 s server limit), waiting message updated to match
+
+</details>
+
+<details>
 <summary><b>KOTONA</b> · Deciding whether to keep improving the rules</summary>
 <br>
 
@@ -107,6 +129,50 @@ CS @ Hansung University · Exchange at Kyoto Prefectural University (2027) · Ai
 - Wrote a test measuring the rules' effect on the final grade (153 sentences)
 - Result: of 2 cases the AI under-graded, the rules fixed 1 → little to gain
 - Prioritized native-speaker review of the labels over rule changes
+
+</details>
+
+<details>
+<summary><b>Pale Blue Code</b> · A noise peak graded as a top candidate</summary>
+<br>
+
+- A faint signal (TIC 7318157, BLS power 0.0004) passed all four vetting gates and was graded strong
+- Cause: the gates asked "does it look like a planet?" but never "is it a real detection?"
+- Fix: a significance check before the gates; SDE couldn't separate single transits from noise, so S/N from between-transit scatter is used
+- Threshold 4.0 set from measured values (noise ≤ 3.23, real ≥ 6.00) → the signal is now "not a detection"
+
+</details>
+
+<details>
+<summary><b>Pale Blue Code</b> · Search targets that were mostly giants</summary>
+<br>
+
+- Of 50 targets picked by brightness, only 16 could reveal a planet-sized object
+- Cause: around giant stars a small planet's transit is too shallow to detect
+- Fix: target selection for the hunt now favors small stars
+- Result: all 50 are planet-size targets; smallest detectable planet went from 7× to 1–2× Earth
+
+</details>
+
+<details>
+<summary><b>冴え</b> · The same stimulus intervals every session</summary>
+<br>
+
+- The interval (ISI) random seed was a constant, so the same 12 intervals came in the same order every day
+- Problem: once the rhythm is learned the stimulus can be anticipated and reaction times look faster than they are (the PVT needs unpredictability)
+- Fix: a fresh seed per session
+- Reproducibility kept by storing each trial's actual interval; seed determinism still covered by tests
+
+</details>
+
+<details>
+<summary><b>JP-KR Schedule Bridge</b> · Holidays classified wrong</summary>
+<br>
+
+- Name-based rules marked 노동절 and 제헌절 as working days and observances like 節分 and 七夕 as public holidays
+- Also: the same filter logic was copied in three separate places
+- Fix: decide from the Google Calendar event description (공휴일/祝日), one shared filter
+- Unit tests (vitest) for the classification rules
 
 </details>
 
