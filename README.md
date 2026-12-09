@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="./assets/banner.svg" alt="クォン・イゴン / Kwon Leegun" width="100%">
+<img src="./assets/banner.svg" alt="권이건 / Kwon Leegun" width="100%">
 
-**日本語** · [English](./README.en.md) · [한국어](./README.ko.md)
+**한국어** · [日本語](./README.ja.md) · [English](./README.en.md)
 
 [![Email](https://img.shields.io/badge/hkys1223%40gmail.com-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:hkys1223@gmail.com)
 ![JLPT](https://img.shields.io/badge/JLPT-N2-E60012?style=flat-square)
@@ -10,115 +10,101 @@
 
 </div>
 
-## 自己紹介
+## 소개
 
-韓国と日本のあいだで働く人のためのツールを作っています。
+안녕하세요, 한성대학교 컴퓨터공학과에 다니고 있는 권이건입니다.
 
-- 漢城大学（ソウル）コンピュータ工学科 在学中
-- 2027年から京都府立大学へ交換留学。卒業後は日本で働きたいと考えています
-- AI とフルスタック開発が中心です
-- 日本語 JLPT N2 ・ English ・ 한국어（母語）
+2027년에 교토부립대학으로 교환학생을 가고, 졸업하면 일본에서 일하려고 준비하고 있어요.
+일본어(JLPT N2)를 공부하면서 경어 메일 쓰기, 두 나라 공휴일 맞추기, 단어 정리 같은 게 계속 불편했는데, 그런 걸 하나씩 직접 만들어 보면서 여기까지 왔습니다.
+주로 AI를 붙인 웹 서비스와 백엔드를 만들고, 필요하면 iOS나 Android 앱도 만듭니다.
 
-日本語を勉強する中で不便だったこと（敬語のメール、祝日のずれ、単語の整理など）を、そのままプロジェクトにしてきました。
+## 만든 것
 
-## 制作物
-
-<sub>以下はすべて個人開発です。</sub>
+<sub>아래 프로젝트는 모두 혼자 만들었습니다.</sub>
 
 <table>
 <tr>
 <td width="50%" valign="top">
 <a href="https://kotona-web.vercel.app"><img src="./assets/kotona.png" alt="KOTONA"></a>
 <h3>KOTONA</h3>
-ビジネス日本語の文から敬語の丁寧さと遠回しな断り（本音と建前）を読み取り、返信案を3パターン提案します。
-<ul>
-<li>AI の判定を形態素解析のルールで検査し、厳しい方を表示。断りの見逃しは 0 件</li>
-<li>ラベル付きの例文 153 件と、ルール調整に使っていない新しい文で精度を確認</li>
-<li>テスト：バックエンド 335 件、フロント 188 件 + E2E 16 件</li>
-</ul>
-<code>Java</code> <code>Spring Boot</code> <code>Next.js</code> <code>Gemini</code> <code>MySQL</code> <code>Docker</code><br><br>
-<a href="https://kotona-web.vercel.app">Demo</a> · <a href="https://github.com/2daKaizen-gun/kotona-web">kotona-web</a> · <sub>バックエンドは非公開</sub>
+일본어 비즈니스 메일에서 "검토하겠습니다"처럼 돌려 말하는 거절을 찾아 주고, 경어가 얼마나 정중한지 점수로 보여 주는 서비스예요. 답장도 세 가지 톤으로 써 줍니다.
+<br><br>
+AI가 판단한 걸 형태소 분석 규칙으로 한 번 더 확인하고, 둘 중 더 조심스러운 쪽을 보여 줘요. 예문 153개로 계속 맞춰 보는 중입니다.
+<br><br>
+<code>Java</code> <code>Spring Boot</code> <code>Next.js</code> <code>Gemini</code> <code>MySQL</code><br><br>
+<a href="https://kotona-web.vercel.app">데모</a> · <a href="https://github.com/2daKaizen-gun/kotona-web">프론트엔드</a> · <sub>백엔드는 비공개</sub>
 </td>
 <td width="50%" valign="top">
 <a href="https://pale-blue-code.vercel.app"><img src="./assets/pale-blue-code.png" alt="Pale Blue Code"></a>
 <h3>Pale Blue Code</h3>
-NASA TESS 衛星の公開データから、まだカタログにない系外惑星を探す Web アプリです。
-<ul>
-<li>小さな恒星 328 個を調べ、シグナル 55 件はすべて観測装置のノイズ、候補は 0 件</li>
-<li>恒星ごとにどのサイズの惑星まで検出できたかも記録</li>
-<li>太陽系 3D・重力・ブラックホールの学習画面。テスト pytest 244 / vitest 250</li>
-</ul>
+어릴 때 꿈이 우주과학자였어서 만든 프로젝트예요. NASA TESS 위성 데이터에서 아직 아무도 등록하지 않은 외계행성을 찾아봤습니다.
+<br><br>
+별 328개를 뒤졌고, 결과는 0개였어요. 대신 별마다 어느 크기의 행성까지는 확실히 없다고 말할 수 있는지 기록해 뒀습니다. 태양계, 중력, 블랙홀을 직접 만져 보는 화면도 있어요.
+<br><br>
 <code>React</code> <code>Three.js</code> <code>GLSL</code> <code>FastAPI</code> <code>Python</code><br><br>
-<a href="https://pale-blue-code.vercel.app">Demo</a> · <a href="https://github.com/2daKaizen-gun/pale-blue-code">Repository</a>
+<a href="https://pale-blue-code.vercel.app">데모</a> · <a href="https://github.com/2daKaizen-gun/pale-blue-code">레포</a>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 <a href="https://github.com/2daKaizen-gun/sae"><img src="./assets/sae.png" alt="冴え"></a>
-<h3>冴え (Sae)</h3>
-90秒の反応時間テストで、その日の頭の冴えを 0–100 で記録する iOS アプリです。
-<ul>
-<li>描画の遅れが混ざらないよう、<code>CADisplayLink</code> と <code>UITouch.timestamp</code> で計測</li>
-<li>スコアは元の測定値から計算をたどれる設計</li>
-<li>日本語・英語・韓国語に対応。テスト 96 件</li>
-</ul>
+<h3>冴え (사에)</h3>
+화면에 신호가 뜨면 누르는 90초짜리 반응속도 테스트로, 오늘 머리가 얼마나 맑은지 0~100점으로 기록하는 iOS 앱이에요.
+<br><br>
+반응속도는 몇 ms 차이가 중요해서, 화면이 그려지는 지연이 섞이지 않게 측정하는 데 제일 신경 썼습니다. 한국어, 일본어, 영어를 지원해요.
+<br><br>
 <code>Swift</code> <code>SwiftUI</code> <code>SwiftData</code> <code>HealthKit</code><br><br>
-<a href="https://github.com/2daKaizen-gun/sae">Repository</a>
+<a href="https://github.com/2daKaizen-gun/sae">레포</a>
 </td>
 <td width="50%" valign="top">
 <a href="https://jp-kr-schedule-bridge.vercel.app"><img src="./assets/schedule-bridge.png" alt="JP-KR Schedule Bridge"></a>
 <h3>JP-KR Schedule Bridge</h3>
-韓国と日本の祝日を並べて表示し、Gemini でビジネスメールの下書きを作るカレンダーです。
-<ul>
-<li>片方の国だけが休みの日をハイライト</li>
-<li>メールは3つのトーン（丁寧・至急・お詫び）で作成</li>
-<li>Lighthouse（デスクトップ）4 項目すべて 100</li>
-</ul>
+한국과 일본 공휴일을 나란히 보여 주는 캘린더예요. 상대 나라만 쉬는 날이 바로 보이고, 일정에 맞춘 비즈니스 메일 초안을 Gemini로 만들 수 있어요.
+<br><br>
+골든위크나 추석처럼 한쪽만 긴 연휴일 때 연락했다가 답장이 안 오는 일을 줄이고 싶어서 만들었습니다.
+<br><br>
 <code>Next.js</code> <code>TypeScript</code> <code>Gemini</code> <code>Playwright</code><br><br>
-<a href="https://jp-kr-schedule-bridge.vercel.app">Demo</a> · <a href="https://github.com/2daKaizen-gun/jp-kr-schedule-bridge">Repository</a>
+<a href="https://jp-kr-schedule-bridge.vercel.app">데모</a> · <a href="https://github.com/2daKaizen-gun/jp-kr-schedule-bridge">레포</a>
 </td>
 </tr>
 </table>
 
-**その他**
+그 밖에 이런 것도 만들었어요.
 
-| | 内容 | Stack |
-|---|---|---|
-| [SkyWear](https://github.com/2daKaizen-gun/skywear) | 韓国と日本の気温差から、旅行の服装を8段階で提案する Android アプリ | `Kotlin` `Jetpack Compose` `Room` |
-| [JP-Dictionary-Bot](https://github.com/2daKaizen-gun/jp-dict-bot) | 単語を入れると JLPT レベルや例文を付けて Notion に保存 | `Python` `Streamlit` `Gemini` |
-| [survey-auto-summarizer](https://github.com/2daKaizen-gun/survey-auto-summarizer) | 多言語のアンケート回答を Gemini で要約し、スプレッドシートに書き戻す | `Python` `Pandas` `Sheets API` |
+- [SkyWear](https://github.com/2daKaizen-gun/skywear): 한국과 일본 날씨를 비교해서 여행 갈 때 뭘 입을지 알려 주는 Android 앱 (Kotlin, Jetpack Compose)
+- [JP-Dictionary-Bot](https://github.com/2daKaizen-gun/jp-dict-bot): 일본어 단어를 넣으면 뜻, JLPT 레벨, 예문을 붙여서 Notion에 정리해 주는 도구 (Python, Streamlit)
+- [survey-auto-summarizer](https://github.com/2daKaizen-gun/survey-auto-summarizer): 학교 국제교류 행사 설문을 Gemini로 요약해 주는 스크립트 (Python)
 
-## 受賞歴
+## 수상
 
-- **2026.11**　企業連携キャップストーンデザイン（기업연계캡스톤디자인） **人気賞** — <sub>BUTILL ・ バックエンド担当</sub>
-- **2026.09**　工学コンテスト（공학경진대회） **参加賞・入賞** — <sub>SafeFam ・ フロントエンド担当</sub>
+- 2026년 11월, 기업연계캡스톤디자인 **인기상** (BUTILL, 백엔드 담당)
+- 2026년 9월, 공학경진대회 **참가상 및 입상** (SafeFam, 프론트엔드 담당)
 
-<sub>受賞したチームプロジェクトは [yigun03](https://github.com/yigun03) にまとめています。</sub>
+팀으로 만든 프로젝트는 [yigun03](https://github.com/yigun03) 계정에 있어요.
 
-## 技術的な課題
+## 만들면서 고민했던 것
 
 <details>
-<summary><b>「〜かねる」を単語ではなく文の形で読む</b> ・ KOTONA</summary>
+<summary><b>KOTONA: 「〜かねる」를 무조건 거절로 읽던 문제</b></summary>
 <br>
 
-- **問題** 「判断いたしかねます」のような保留の表現まで、ルールが「断り」（いちばん重い判定）と読んでいました。
-- **原因** 「〜かねる」が付いていれば、前に何があっても断りとして数えていました。
-- **解決** 「判断・回答・決定」などの後の「〜かねる」は保留、「お引き受けいたしかねます」のような形は断りのまま、と前の語で分けました。
-- **結果** その後に新しく書いた 16 文でも誤警報は 0 件でした。
+「判断いたしかねます」는 "아직 판단하기 어렵다"는 보류에 가까운데, 규칙이 「〜かねる」만 보고 가장 강한 거절로 판정하고 있었어요.
+그래서 앞에 오는 말을 보도록 바꿨습니다. 判断, 回答, 決定 같은 말 뒤에 오면 보류로, 「お引き受けいたしかねます」처럼 부탁을 거절하는 형태는 그대로 거절로 봐요.
+고친 뒤에 새로 쓴 문장 16개로 다시 확인했을 때 잘못 경고한 건 없었습니다.
 
 </details>
 
 <details>
-<summary><b>改善する前に、ルールが実際に何を変えているかを測る</b> ・ KOTONA</summary>
+<summary><b>KOTONA: 규칙을 더 고칠지, 먼저 재 보고 정하기</b></summary>
 <br>
 
-- **問題** ルールが新しい文の断りを 3〜7 割しか拾えず、ルールの改善を続けるべきか迷っていました。
-- **測定** ラベル付きの 153 文で、AI がラベルより甘く読んだ文、それをルールが補った文、ルールのせいで厳しくなった文を数えるテストを作りました。
-- **結果** AI が甘く読んだのは 2 件、ルールが補ったのは 1 件、ルールのせいで厳しくなったのは 0 件。今の AI ではルールを直しても画面の判定はほとんど変わらないので、先にラベルのネイティブチェックを進めることにしました。
+규칙이 처음 보는 문장의 거절을 절반 정도밖에 못 잡아서, 규칙을 계속 손볼지 고민했어요.
+그 전에 규칙이 실제로 화면 결과를 얼마나 바꾸는지부터 세어 봤습니다. 예문 153개 중에 AI가 너무 느슨하게 본 게 2개, 그중 규칙이 잡아 준 게 1개였어요.
+지금 AI 성능에서는 규칙을 더 다듬어도 사용자가 보는 결과는 거의 안 바뀐다는 뜻이라, 규칙보다 예문 정답을 일본어 원어민에게 검수받는 걸 먼저 하기로 했습니다.
 
 </details>
 
-## 技術スタック
+## 기술 스택
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
@@ -134,7 +120,7 @@ NASA TESS 衛星の公開データから、まだカタログにない系外惑�
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
 ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
 
-## アクティビティ
+## 활동
 
 <div align="center">
 <img src="./profile-3d-contrib/profile-season-animate.svg" alt="3D contribution calendar" width="100%">

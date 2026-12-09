@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="./assets/banner.svg" alt="クォン・イゴン / Kwon Leegun" width="100%">
+<img src="./assets/banner-en.svg" alt="Kwon Leegun" width="100%">
 
-[日本語](./README.md) · **English** · [한국어](./README.ko.md)
+[한국어](./README.md) · [日本語](./README.ja.md) · **English**
 
 [![Email](https://img.shields.io/badge/hkys1223%40gmail.com-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:hkys1223@gmail.com)
 ![JLPT](https://img.shields.io/badge/JLPT-N2-E60012?style=flat-square)
@@ -12,42 +12,35 @@
 
 ## About
 
-I build tools for people working between Korea and Japan.
+Hi, I'm Kwon Leegun, a computer engineering student at Hansung University in Seoul.
 
-- CS student at Hansung University, Seoul
-- Exchange student at Kyoto Prefectural University from 2027, planning to work in Japan after graduating
-- Mainly AI and full-stack development
-- Japanese (JLPT N2) · English · Korean (native)
+I'm going to Kyoto Prefectural University as an exchange student in 2027, and I want to work in Japan after I graduate.
+While learning Japanese (JLPT N2) I kept running into small problems: writing keigo emails, matching holidays between the two countries, keeping my vocabulary notes in order. Most of what's here started as me fixing one of those.
+I mostly build web services and backends with AI in them, and iOS or Android apps when a project needs one.
 
-Most of these projects started from small problems I ran into while learning Japanese: keigo emails, holidays that don't line up, keeping vocabulary notes.
+## What I've built
 
-## Projects
-
-<sub>All solo projects.</sub>
+<sub>All of these are solo projects.</sub>
 
 <table>
 <tr>
 <td width="50%" valign="top">
 <a href="https://kotona-web.vercel.app"><img src="./assets/kotona.png" alt="KOTONA"></a>
 <h3>KOTONA</h3>
-Reads politeness and indirect refusals (honne and tatemae) in Japanese business messages and suggests three replies.
-<ul>
-<li>Checks the AI's grade with morphology-based rules and shows the stricter one: 0 missed refusals</li>
-<li>Measured on 153 labelled sentences and on new sentences the rules were not tuned on</li>
-<li>Tests: 335 backend, 188 frontend + 16 E2E</li>
-</ul>
-<code>Java</code> <code>Spring Boot</code> <code>Next.js</code> <code>Gemini</code> <code>MySQL</code> <code>Docker</code><br><br>
-<a href="https://kotona-web.vercel.app">Demo</a> · <a href="https://github.com/2daKaizen-gun/kotona-web">kotona-web</a> · <sub>backend is private</sub>
+Finds indirect refusals like 「検討します」 ("we'll consider it") in Japanese business emails, scores how polite the keigo is, and writes replies in three tones.
+<br><br>
+The AI's judgement is double-checked with morphology-based rules, and the more cautious of the two is shown. I'm still checking it against 153 example sentences.
+<br><br>
+<code>Java</code> <code>Spring Boot</code> <code>Next.js</code> <code>Gemini</code> <code>MySQL</code><br><br>
+<a href="https://kotona-web.vercel.app">Demo</a> · <a href="https://github.com/2daKaizen-gun/kotona-web">Frontend</a> · <sub>backend is private</sub>
 </td>
 <td width="50%" valign="top">
 <a href="https://pale-blue-code.vercel.app"><img src="./assets/pale-blue-code.png" alt="Pale Blue Code"></a>
 <h3>Pale Blue Code</h3>
-A web app that searches NASA TESS data for exoplanets not in any catalog yet.
-<ul>
-<li>Searched 328 small stars: 55 signals, all instrument noise, 0 candidates</li>
-<li>Records the smallest planet each star could have revealed</li>
-<li>Learning pages for the solar system, gravity and black holes. pytest 244 / vitest 250</li>
-</ul>
+I wanted to be a space scientist as a kid, so I built this. It searches NASA TESS data for exoplanets nobody has catalogued yet.
+<br><br>
+I went through 328 stars and found zero. What I did get is a record of how small a planet each star could rule out. There are also pages where you can play with the solar system, gravity and a black hole.
+<br><br>
 <code>React</code> <code>Three.js</code> <code>GLSL</code> <code>FastAPI</code> <code>Python</code><br><br>
 <a href="https://pale-blue-code.vercel.app">Demo</a> · <a href="https://github.com/2daKaizen-gun/pale-blue-code">Repository</a>
 </td>
@@ -56,69 +49,62 @@ A web app that searches NASA TESS data for exoplanets not in any catalog yet.
 <td width="50%" valign="top">
 <a href="https://github.com/2daKaizen-gun/sae"><img src="./assets/sae.png" alt="冴え"></a>
 <h3>冴え (Sae)</h3>
-An iOS app that turns a 90-second reaction-time test into a daily alertness score from 0 to 100.
-<ul>
-<li>Timed with <code>CADisplayLink</code> and <code>UITouch.timestamp</code> so drawing delay doesn't leak into reaction time</li>
-<li>Every point of the score can be traced back to the raw measurements</li>
-<li>Japanese, English and Korean. 96 tests</li>
-</ul>
+An iOS app with a 90-second reaction test (tap when the signal appears) that records how sharp you are today as a score from 0 to 100.
+<br><br>
+A few milliseconds matter here, so most of my effort went into keeping screen-drawing delay out of the measurement. Korean, Japanese and English.
+<br><br>
 <code>Swift</code> <code>SwiftUI</code> <code>SwiftData</code> <code>HealthKit</code><br><br>
 <a href="https://github.com/2daKaizen-gun/sae">Repository</a>
 </td>
 <td width="50%" valign="top">
 <a href="https://jp-kr-schedule-bridge.vercel.app"><img src="./assets/schedule-bridge.png" alt="JP-KR Schedule Bridge"></a>
 <h3>JP-KR Schedule Bridge</h3>
-A calendar that shows Korean and Japanese holidays side by side and drafts business emails with Gemini.
-<ul>
-<li>Highlights days that are a holiday in only one country</li>
-<li>Emails in three tones: formal, urgent, apology</li>
-<li>Lighthouse (desktop): 100 in all four categories</li>
-</ul>
+A calendar that shows Korean and Japanese holidays side by side, so you can see when only the other side is off, and drafts business emails for an event with Gemini.
+<br><br>
+I made it so fewer messages get sent into a long holiday on one side, like Golden Week or Chuseok, and then go unanswered.
+<br><br>
 <code>Next.js</code> <code>TypeScript</code> <code>Gemini</code> <code>Playwright</code><br><br>
 <a href="https://jp-kr-schedule-bridge.vercel.app">Demo</a> · <a href="https://github.com/2daKaizen-gun/jp-kr-schedule-bridge">Repository</a>
 </td>
 </tr>
 </table>
 
-**Other**
+A few smaller ones:
 
-| | What | Stack |
-|---|---|---|
-| [SkyWear](https://github.com/2daKaizen-gun/skywear) | Android app that suggests travel outfits in 8 steps from the KR–JP temperature gap | `Kotlin` `Jetpack Compose` `Room` |
-| [JP-Dictionary-Bot](https://github.com/2daKaizen-gun/jp-dict-bot) | Saves Japanese words to Notion with JLPT level and examples | `Python` `Streamlit` `Gemini` |
-| [survey-auto-summarizer](https://github.com/2daKaizen-gun/survey-auto-summarizer) | Summarizes multilingual survey answers with Gemini and writes them back to Sheets | `Python` `Pandas` `Sheets API` |
+- [SkyWear](https://github.com/2daKaizen-gun/skywear): an Android app that compares the weather in Korea and Japan and tells you what to wear on a trip (Kotlin, Jetpack Compose)
+- [JP-Dictionary-Bot](https://github.com/2daKaizen-gun/jp-dict-bot): type a Japanese word and it saves the meaning, JLPT level and an example to Notion (Python, Streamlit)
+- [survey-auto-summarizer](https://github.com/2daKaizen-gun/survey-auto-summarizer): summarizes a university exchange event survey with Gemini (Python)
 
 ## Awards
 
-- **2026.11** Industry-Linked Capstone Design · **Popularity Award** — <sub>BUTILL · Backend</sub>
-- **2026.09** Engineering Competition · **Participation Award / Prize** — <sub>SafeFam · Frontend</sub>
+- Nov 2026, Industry-Linked Capstone Design, **Popularity Award** (BUTILL, backend)
+- Sep 2026, Engineering Competition, **Participation Award / Prize** (SafeFam, frontend)
 
-<sub>The award-winning team projects are on [yigun03](https://github.com/yigun03).</sub>
+Team projects are on my other account, [yigun03](https://github.com/yigun03).
 
-## Problems I solved
+## Things I had to think through
 
 <details>
-<summary><b>Reading 「〜かねる」 by the phrase, not the word</b> · KOTONA</summary>
+<summary><b>KOTONA: reading every 「〜かねる」 as a refusal</b></summary>
 <br>
 
-- **Problem** The rules graded deferrals like 「判断いたしかねます」 ("I can't decide yet") as refusals, the most severe grade.
-- **Cause** Any 「〜かねる」 counted as a refusal, whatever came before it.
-- **Fix** After words like 判断, 回答 or 決定 it now counts as a deferral; forms like 「お引き受けいたしかねます」 stay refusals.
-- **Result** No false alarms on the 16 new sentences written afterwards.
+「判断いたしかねます」 is closer to "I can't decide yet", but the rules saw 「〜かねる」 and graded it as the strongest kind of refusal.
+So now they look at the word before it. After 判断, 回答 or 決定 it's a deferral; a form like 「お引き受けいたしかねます」, which turns down a request, is still a refusal.
+On 16 new sentences written after the fix, there were no false warnings.
 
 </details>
 
 <details>
-<summary><b>Measuring what the rules actually change before improving them</b> · KOTONA</summary>
+<summary><b>KOTONA: measuring before deciding whether to keep fixing the rules</b></summary>
 <br>
 
-- **Problem** The rules caught only 30–70% of refusals in new sentences, and I wasn't sure whether to keep improving them.
-- **Measure** A test over 153 labelled sentences that counts where the AI was too lenient, where the rules caught it, and where the rules made the grade too strict.
-- **Result** AI too lenient: 2. Caught by the rules: 1. Made too strict by the rules: 0. With the current model, better rules would barely change what users see, so native-speaker review of the labels comes first.
+The rules caught only about half of the refusals in sentences they hadn't seen, and I wasn't sure whether to keep working on them.
+First I counted how much the rules actually change what's on screen. Out of 153 sentences, the AI was too lenient on 2, and the rules caught 1 of those.
+With the current AI, better rules would barely change what users see, so I decided to get the example answers checked by a native speaker first.
 
 </details>
 
-## Tech Stack
+## Tech stack
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
