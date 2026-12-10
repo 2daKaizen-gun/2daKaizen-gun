@@ -86,6 +86,27 @@
 
 <sub>チームプロジェクト → [@yigun03](https://github.com/yigun03)</sub>
 
+## 修了
+
+<details>
+<summary><b>Claude Academy</b> · Claude Code 101 <sub>(2026.12)</sub></summary>
+<br>
+
+<a href="https://academy.claude.com/verify/302e240126dacd79324963231cad3fcd"><img src="./assets/badge-claude-code-101.png" alt="Claude Code 101 修了バッジ" width="420"></a>
+
+<sub>[修了を確認](https://academy.claude.com/verify/302e240126dacd79324963231cad3fcd)</sub>
+
+</details>
+
+<details>
+<summary><b>Claude Academy</b> · AI Fluency for Builders <sub>(2026.12)</sub></summary>
+<br>
+
+<a href="https://academy.claude.com/verify/ed0954fe03ae052426374e0e4daea1b4"><img src="./assets/badge-ai-fluency-for-builders.png" alt="AI Fluency for Builders 修了バッジ" width="420"></a>
+
+<sub>[修了を確認](https://academy.claude.com/verify/ed0954fe03ae052426374e0e4daea1b4)</sub>
+
+</details>
 ## トラブルシューティング
 
 <details>
