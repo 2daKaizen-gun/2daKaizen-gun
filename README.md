@@ -86,6 +86,28 @@
 
 <sub>팀 프로젝트 → [@yigun03](https://github.com/yigun03)</sub>
 
+## 수료
+
+<details>
+<summary><b>Claude Academy</b> · Claude Code 101 <sub>(2026.12)</sub></summary>
+<br>
+
+<a href="https://academy.claude.com/verify/302e240126dacd79324963231cad3fcd"><img src="./assets/badge-claude-code-101.png" alt="Claude Code 101 수료 배지" width="420"></a>
+
+<sub>[수료 확인](https://academy.claude.com/verify/302e240126dacd79324963231cad3fcd)</sub>
+
+</details>
+
+<details>
+<summary><b>Claude Academy</b> · AI Fluency for Builders <sub>(2026.12)</sub></summary>
+<br>
+
+<a href="https://academy.claude.com/verify/ed0954fe03ae052426374e0e4daea1b4"><img src="./assets/badge-ai-fluency-for-builders.png" alt="AI Fluency for Builders 수료 배지" width="420"></a>
+
+<sub>[수료 확인](https://academy.claude.com/verify/ed0954fe03ae052426374e0e4daea1b4)</sub>
+
+</details>
+
 ## 트러블슈팅
 
 <details>
