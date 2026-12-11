@@ -43,16 +43,16 @@
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://github.com/2daKaizen-gun/sae"><img src="./assets/sae.png" alt="冴え"></a>
-<h3>冴え (Sae) <sub><code>個人開発</code></sub></h3>
-<b>反応時間で覚醒度を測る iOS アプリ</b>
+<a href="https://github.com/2daKaizen-gun/skywear"><img src="./assets/skywear.png" alt="SkyWear"></a>
+<h3>SkyWear <sub><code>個人開発</code></sub></h3>
+<b>韓日旅行の天気比較・服装提案 Android アプリ</b>
 <ul>
-<li>90 秒の反応時間テスト（PVT）、0〜100 点で記録</li>
-<li>描画の遅れを除いたミリ秒単位の計測</li>
-<li>日本語・韓国語・英語に対応</li>
+<li>出発地と目的地の現在の天気と 5 日間予報を比較</li>
+<li>体感温度を反映した 8 段階の服装提案</li>
+<li>毎日 08:00 のブリーフィング、3°C 以上の気温変化を通知</li>
 </ul>
-<code>Swift</code> <code>SwiftUI</code> <code>SwiftData</code> <code>HealthKit</code><br><br>
-<a href="https://github.com/2daKaizen-gun/sae">Repo</a>
+<code>Kotlin</code> <code>Jetpack Compose</code> <code>Hilt</code> <code>Room</code> <code>WorkManager</code><br><br>
+<a href="https://github.com/2daKaizen-gun/skywear">Repo</a>
 </td>
 <td width="50%" valign="top">
 <a href="https://jp-kr-schedule-bridge.vercel.app"><img src="./assets/schedule-bridge.png" alt="JP-KR Schedule Bridge"></a>
@@ -73,7 +73,7 @@
 
 | プロジェクト | 概要 | 技術 |
 |---|---|---|
-| [SkyWear](https://github.com/2daKaizen-gun/skywear) | 韓日の気温差から旅行の服装を提案する Android アプリ | `Kotlin` `Jetpack Compose` |
+| [冴え (Sae)](https://github.com/2daKaizen-gun/sae) | 反応時間で覚醒度を測る iOS アプリ | `Swift` `SwiftUI` |
 | [JP-Dictionary-Bot](https://github.com/2daKaizen-gun/jp-dict-bot) | 日本語の単語を分析し Notion に自動で整理 | `Python` `Streamlit` `Gemini` |
 | [survey-auto-summarizer](https://github.com/2daKaizen-gun/survey-auto-summarizer) | 国際交流イベントの多言語アンケートを要約 | `Python` `Gemini` `Sheets API` |
 
@@ -176,13 +176,24 @@
 </details>
 
 <details>
-<summary><b>冴え</b> · 毎回同じ刺激間隔</summary>
+<summary><b>SkyWear</b> · 予報の日付と時刻が 9 時間ずれる</summary>
 <br>
 
-- 刺激間隔（ISI）の乱数シードが定数で、毎日同じ 12 個の間隔が同じ順番で出題
-- 問題：リズムを覚えると刺激を予測でき、反応時間が実際より速く測られる（PVT は予測できないことが前提）
-- 対応：セッションごとに新しいシードを使用
-- 再現性は試行ごとに実際の間隔を保存して確保、シードの決定性はテストで引き続き検証
+- OpenWeatherMap の予報時刻の文字列（dt_txt）をそのまま現地時刻として使用
+- 原因：dt_txt は UTC 基準のため、韓国・日本（UTC+9）では代表の「12:00」が実際は 21:00、日付も午前 9 時で区切られていた
+- 対応：都市の UTC オフセット（city.timezone）を取得し、タイムスタンプ + オフセットで現地の日付と時刻を計算（java.time）
+- 「今日」の判定も都市のタイムゾーン基準に変更、予報のテストを実際の UTC タイムスタンプで修正
+
+</details>
+
+<details>
+<summary><b>SkyWear</b> · 都市をすばやく切り替えると別の都市の天気を表示</summary>
+<br>
+
+- 大阪 → 東京 → 京都とすばやく切り替えたり、読み込み中に更新すると、前の都市の結果が画面を上書き
+- 原因：リクエストのたびにコルーチンを起動し、前のリクエストをキャンセルしていなかったため、遅れて終わった古い結果が最新の結果を上書き
+- 対応：実行中の天気・予報の Job を保持し、新しいリクエストの前にキャンセル
+- さらに：再取得した予報に選択中の日付がなければ「現在」に戻し、空白画面を防止
 
 </details>
 

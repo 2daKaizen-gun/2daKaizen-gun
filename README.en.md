@@ -43,16 +43,16 @@ Computer Engineering · Exchange at Kyoto Prefectural University (2027) · Aimin
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://github.com/2daKaizen-gun/sae"><img src="./assets/sae.png" alt="冴え"></a>
-<h3>冴え (Sae) <sub><code>Solo</code></sub></h3>
-<b>Reaction-time alertness tracker for iOS</b>
+<a href="https://github.com/2daKaizen-gun/skywear"><img src="./assets/skywear.png" alt="SkyWear"></a>
+<h3>SkyWear <sub><code>Solo</code></sub></h3>
+<b>Korea–Japan travel weather and outfit app for Android</b>
 <ul>
-<li>90-second reaction test (PVT), daily score 0–100</li>
-<li>Millisecond timing with rendering delay excluded</li>
-<li>Korean, Japanese and English</li>
+<li>Current weather and 5-day forecast for both cities side by side</li>
+<li>8-step outfit suggestion adjusted for feels-like temperature</li>
+<li>Daily 08:00 briefing and alerts on 3°C+ temperature changes</li>
 </ul>
-<code>Swift</code> <code>SwiftUI</code> <code>SwiftData</code> <code>HealthKit</code><br><br>
-<a href="https://github.com/2daKaizen-gun/sae">Repo</a>
+<code>Kotlin</code> <code>Jetpack Compose</code> <code>Hilt</code> <code>Room</code> <code>WorkManager</code><br><br>
+<a href="https://github.com/2daKaizen-gun/skywear">Repo</a>
 </td>
 <td width="50%" valign="top">
 <a href="https://jp-kr-schedule-bridge.vercel.app"><img src="./assets/schedule-bridge.png" alt="JP-KR Schedule Bridge"></a>
@@ -73,7 +73,7 @@ Computer Engineering · Exchange at Kyoto Prefectural University (2027) · Aimin
 
 | Project | Description | Stack |
 |---|---|---|
-| [SkyWear](https://github.com/2daKaizen-gun/skywear) | Android app suggesting travel outfits from the KR–JP temperature gap | `Kotlin` `Jetpack Compose` |
+| [冴え (Sae)](https://github.com/2daKaizen-gun/sae) | Reaction-time alertness tracker for iOS | `Swift` `SwiftUI` |
 | [JP-Dictionary-Bot](https://github.com/2daKaizen-gun/jp-dict-bot) | Analyzes Japanese words and files them in Notion | `Python` `Streamlit` `Gemini` |
 | [survey-auto-summarizer](https://github.com/2daKaizen-gun/survey-auto-summarizer) | Summarizes a multilingual exchange-event survey | `Python` `Gemini` `Sheets API` |
 
@@ -176,13 +176,24 @@ Computer Engineering · Exchange at Kyoto Prefectural University (2027) · Aimin
 </details>
 
 <details>
-<summary><b>冴え</b> · The same stimulus intervals every session</summary>
+<summary><b>SkyWear</b> · Forecast dates and times off by 9 hours</summary>
 <br>
 
-- The interval (ISI) random seed was a constant, so the same 12 intervals came in the same order every day
-- Problem: once the rhythm is learned the stimulus can be anticipated and reaction times look faster than they are (the PVT needs unpredictability)
-- Fix: a fresh seed per session
-- Reproducibility kept by storing each trial's actual interval; seed determinism still covered by tests
+- The forecast time string from OpenWeatherMap (dt_txt) was used as local time
+- Cause: dt_txt is UTC, so in Korea and Japan (UTC+9) the "12:00" slot was really 21:00 and days split at 9 a.m.
+- Fix: read the city's UTC offset (city.timezone) and compute local date and time from timestamp + offset (java.time)
+- "Today" is now judged in the city's time zone; forecast tests use real UTC timestamps
+
+</details>
+
+<details>
+<summary><b>SkyWear</b> · Switching cities quickly showed the wrong city</summary>
+<br>
+
+- Switching Osaka → Tokyo → Kyoto quickly, or refreshing while loading, let an older city's result overwrite the screen
+- Cause: each fetch launched new coroutines without cancelling the previous ones, so a late old response won
+- Fix: keep the in-flight weather and forecast jobs and cancel them before a new fetch
+- Also: reset the selected date to "Now" when it's missing from the reloaded forecast, instead of a blank screen
 
 </details>
 

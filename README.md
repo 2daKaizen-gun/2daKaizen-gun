@@ -43,16 +43,16 @@
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://github.com/2daKaizen-gun/sae"><img src="./assets/sae.png" alt="冴え"></a>
-<h3>冴え (Sae) <sub><code>개인</code></sub></h3>
-<b>반응속도 기반 각성도 측정 iOS 앱</b>
+<a href="https://github.com/2daKaizen-gun/skywear"><img src="./assets/skywear.png" alt="SkyWear"></a>
+<h3>SkyWear <sub><code>개인</code></sub></h3>
+<b>한일 여행 날씨 비교·옷차림 추천 Android 앱</b>
 <ul>
-<li>90초 반응속도 테스트(PVT), 0~100점 기록</li>
-<li>화면 렌더링 지연을 제외한 ms 단위 측정</li>
-<li>한국어·일본어·영어 지원</li>
+<li>출발·도착 도시의 현재 날씨와 5일 예보 비교</li>
+<li>체감온도를 반영한 8단계 옷차림 추천</li>
+<li>매일 08:00 브리핑, 3°C 이상 기온 변화 알림</li>
 </ul>
-<code>Swift</code> <code>SwiftUI</code> <code>SwiftData</code> <code>HealthKit</code><br><br>
-<a href="https://github.com/2daKaizen-gun/sae">Repo</a>
+<code>Kotlin</code> <code>Jetpack Compose</code> <code>Hilt</code> <code>Room</code> <code>WorkManager</code><br><br>
+<a href="https://github.com/2daKaizen-gun/skywear">Repo</a>
 </td>
 <td width="50%" valign="top">
 <a href="https://jp-kr-schedule-bridge.vercel.app"><img src="./assets/schedule-bridge.png" alt="JP-KR Schedule Bridge"></a>
@@ -73,7 +73,7 @@
 
 | 프로젝트 | 설명 | 스택 |
 |---|---|---|
-| [SkyWear](https://github.com/2daKaizen-gun/skywear) | 한일 기온 비교 여행 옷차림 추천 Android 앱 | `Kotlin` `Jetpack Compose` |
+| [冴え (Sae)](https://github.com/2daKaizen-gun/sae) | 반응속도 기반 각성도 측정 iOS 앱 | `Swift` `SwiftUI` |
 | [JP-Dictionary-Bot](https://github.com/2daKaizen-gun/jp-dict-bot) | 일본어 단어 분석 후 Notion 자동 정리 | `Python` `Streamlit` `Gemini` |
 | [survey-auto-summarizer](https://github.com/2daKaizen-gun/survey-auto-summarizer) | 국제교류 행사 다국어 설문 요약 | `Python` `Gemini` `Sheets API` |
 
@@ -177,13 +177,24 @@
 </details>
 
 <details>
-<summary><b>冴え</b> · 매 세션 같은 자극 간격</summary>
+<summary><b>SkyWear</b> · 예보 날짜·시간이 9시간 어긋남</summary>
 <br>
 
-- 자극 간격(ISI) 난수 시드가 상수라 매일 같은 12개 간격이 같은 순서로 출제
-- 문제: 리듬을 외우면 자극을 예측할 수 있어 반응속도가 실제보다 빠르게 측정됨 (PVT는 예측 불가능해야 성립)
-- 해결: 세션마다 새 시드 사용
-- 재현성은 trial마다 실제 간격을 저장해 유지, 시드 결정성은 테스트로 계속 검증
+- OpenWeatherMap 예보의 시각 문자열(dt_txt)을 현지 시각으로 그대로 사용
+- 원인: dt_txt는 UTC 기준이라 한국·일본(UTC+9)에서 "12:00" 대표 시간대가 실제로는 21:00, 날짜도 오전 9시에 나뉨
+- 해결: 도시의 UTC 오프셋(city.timezone)을 받아 타임스탬프 + 오프셋으로 현지 날짜·시간 계산 (java.time)
+- "오늘" 판단도 도시 시간대 기준으로 변경, 실제 UTC 타임스탬프로 예보 테스트 수정
+
+</details>
+
+<details>
+<summary><b>SkyWear</b> · 도시를 빠르게 바꾸면 다른 도시 날씨 표시</summary>
+<br>
+
+- 오사카 → 도쿄 → 교토처럼 빠르게 바꾸거나 로딩 중 새로고침하면 이전 도시 결과가 화면을 덮어씀
+- 원인: 새 요청마다 코루틴을 새로 띄우고 이전 요청은 취소하지 않아, 늦게 끝난 옛 요청이 최신 결과를 덮어씀
+- 해결: 진행 중인 날씨·예보 Job을 보관하고 새 요청 전에 취소
+- 추가: 새로 받은 예보에 선택 날짜가 없으면 "현재"로 되돌려 빈 화면 방지
 
 </details>
 
