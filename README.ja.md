@@ -31,11 +31,12 @@
 <td width="50%" valign="top">
 <a href="https://pale-blue-code.vercel.app"><img src="./assets/pale-blue-code.png" alt="Pale Blue Code"></a>
 <h3>Pale Blue Code <sub><code>個人開発</code></sub></h3>
-<b>NASA TESS データによる系外惑星探索</b>
+<b>NASA の宇宙望遠鏡データで太陽系の外の惑星を探す</b>
 <ul>
-<li>未登録の恒星 328 個を探索、シグナル 55 件をすべてノイズと判定</li>
-<li>恒星ごとに検出可能な最小の惑星サイズを記録</li>
-<li>太陽系・重力・ブラックホールの 3D シミュレーション</li>
+<li>惑星が恒星の前を横切るとき、星の光が少し暗くなる現象を利用して探索</li>
+<li>惑星候補リストに載っていない小さな恒星 328 個を調査</li>
+<li>疑わしい信号 55 件はすべて望遠鏡の装置による偽の信号と確認、新しい惑星候補は 0 個</li>
+<li>太陽系・重力・ブラックホールを動かして学べる 3D 画面</li>
 </ul>
 <code>React</code> <code>Three.js</code> <code>GLSL</code> <code>FastAPI</code> <code>Python</code><br><br>
 <a href="https://pale-blue-code.vercel.app">Demo</a> · <a href="https://github.com/2daKaizen-gun/pale-blue-code">Repo</a>

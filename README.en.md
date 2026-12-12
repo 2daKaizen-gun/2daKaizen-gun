@@ -31,11 +31,12 @@ Computer Engineering · Exchange at Kyoto Prefectural University (2027) · Aimin
 <td width="50%" valign="top">
 <a href="https://pale-blue-code.vercel.app"><img src="./assets/pale-blue-code.png" alt="Pale Blue Code"></a>
 <h3>Pale Blue Code <sub><code>Solo</code></sub></h3>
-<b>Exoplanet search on NASA TESS data</b>
+<b>Looking for planets outside our solar system in NASA space telescope data</b>
 <ul>
-<li>328 uncatalogued stars searched, all 55 signals identified as noise</li>
-<li>Smallest detectable planet size recorded per star</li>
-<li>3D simulations of the solar system, gravity and a black hole</li>
+<li>Looks for the brief dip in starlight when a planet passes in front of its star</li>
+<li>328 small stars checked, none of them on the planet candidate list</li>
+<li>All 55 suspicious signals turned out to be false ones caused by the telescope itself; 0 new planet candidates</li>
+<li>Interactive 3D pages on the solar system, gravity and black holes</li>
 </ul>
 <code>React</code> <code>Three.js</code> <code>GLSL</code> <code>FastAPI</code> <code>Python</code><br><br>
 <a href="https://pale-blue-code.vercel.app">Demo</a> · <a href="https://github.com/2daKaizen-gun/pale-blue-code">Repo</a>

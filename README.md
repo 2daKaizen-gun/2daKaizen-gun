@@ -31,11 +31,12 @@
 <td width="50%" valign="top">
 <a href="https://pale-blue-code.vercel.app"><img src="./assets/pale-blue-code.png" alt="Pale Blue Code"></a>
 <h3>Pale Blue Code <sub><code>개인</code></sub></h3>
-<b>NASA TESS 데이터 기반 외계행성 탐색</b>
+<b>NASA 우주망원경 데이터로 태양계 밖 행성 찾기</b>
 <ul>
-<li>미등록 별 328개 탐색, 신호 55건 전부 노이즈로 판별</li>
-<li>별마다 검출 가능한 최소 행성 크기 기록</li>
-<li>태양계·중력·블랙홀 3D 시뮬레이션</li>
+<li>행성이 별 앞을 지날 때 별빛이 잠깐 어두워지는 현상으로 탐색</li>
+<li>행성 후보 목록에 없는 작은 별 328개 조사</li>
+<li>의심 신호 55건은 모두 망원경 장비 때문에 생긴 가짜 신호로 확인, 새 행성 후보 0개</li>
+<li>태양계·중력·블랙홀을 직접 움직여 보는 3D 학습 화면</li>
 </ul>
 <code>React</code> <code>Three.js</code> <code>GLSL</code> <code>FastAPI</code> <code>Python</code><br><br>
 <a href="https://pale-blue-code.vercel.app">Demo</a> · <a href="https://github.com/2daKaizen-gun/pale-blue-code">Repo</a>
