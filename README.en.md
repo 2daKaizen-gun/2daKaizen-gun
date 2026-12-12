@@ -21,22 +21,23 @@ Computer Engineering · Exchange at Kyoto Prefectural University (2027) · Aimin
 <h3>KOTONA <sub><code>Solo</code></sub></h3>
 <b>Japanese business email analyzer</b>
 <ul>
-<li>Detects indirect refusals like 「検討します」</li>
-<li>Keigo politeness score, replies in three tones</li>
-<li>AI judgement re-checked with morphology-based rules</li>
+<li>Spots indirect refusals like 「検討します」</li>
+<li>Scores politeness, drafts 3 reply tones</li>
+<li>Double-checks the AI with grammar rules</li>
+<li>Checked against 153 labeled sentences</li>
 </ul>
 <code>Java</code> <code>Spring Boot</code> <code>Next.js</code> <code>Gemini</code> <code>MySQL</code><br><br>
-<a href="https://kotona-web.vercel.app">Demo</a> · <a href="https://github.com/2daKaizen-gun/kotona-web">Frontend</a> · <sub>Backend private</sub>
+<a href="https://kotona-web.vercel.app">Demo</a> · <a href="https://github.com/2daKaizen-gun/kotona-web">Frontend</a> · Backend private
 </td>
 <td width="50%" valign="top">
 <a href="https://pale-blue-code.vercel.app"><img src="./assets/pale-blue-code.png" alt="Pale Blue Code"></a>
 <h3>Pale Blue Code <sub><code>Solo</code></sub></h3>
-<b>Looking for planets outside our solar system in NASA space telescope data</b>
+<b>Planet search in NASA telescope data</b>
 <ul>
-<li>Looks for the brief dip in starlight when a planet passes in front of its star</li>
-<li>328 small stars checked, none of them on the planet candidate list</li>
-<li>All 55 suspicious signals turned out to be false ones caused by the telescope itself; 0 new planet candidates</li>
-<li>Interactive 3D pages on the solar system, gravity and black holes</li>
+<li>Finds planets by brief dips in starlight</li>
+<li>328 small stars checked, 0 new candidates</li>
+<li>55 odd signals traced to the telescope</li>
+<li>3D solar system, gravity and black hole</li>
 </ul>
 <code>React</code> <code>Three.js</code> <code>GLSL</code> <code>FastAPI</code> <code>Python</code><br><br>
 <a href="https://pale-blue-code.vercel.app">Demo</a> · <a href="https://github.com/2daKaizen-gun/pale-blue-code">Repo</a>
@@ -46,11 +47,12 @@ Computer Engineering · Exchange at Kyoto Prefectural University (2027) · Aimin
 <td width="50%" valign="top">
 <a href="https://github.com/2daKaizen-gun/skywear"><img src="./assets/skywear.png" alt="SkyWear"></a>
 <h3>SkyWear <sub><code>Solo</code></sub></h3>
-<b>Korea–Japan travel weather and outfit app for Android</b>
+<b>Korea–Japan travel weather and outfits</b>
 <ul>
-<li>Current weather and 5-day forecast for both cities side by side</li>
-<li>8-step outfit suggestion adjusted for feels-like temperature</li>
-<li>Daily 08:00 briefing and alerts on 3°C+ temperature changes</li>
+<li>Two cities: weather now and 5-day forecast</li>
+<li>8 outfit levels based on feels-like temp</li>
+<li>08:00 briefing, alerts on 3°C+ changes</li>
+<li>Korean, Japanese, English and dark mode</li>
 </ul>
 <code>Kotlin</code> <code>Jetpack Compose</code> <code>Hilt</code> <code>Room</code> <code>WorkManager</code><br><br>
 <a href="https://github.com/2daKaizen-gun/skywear">Repo</a>
@@ -61,8 +63,9 @@ Computer Engineering · Exchange at Kyoto Prefectural University (2027) · Aimin
 <b>Korea–Japan holiday calendar</b>
 <ul>
 <li>Highlights days off in only one country</li>
-<li>Business email drafts from events (Gemini)</li>
-<li>Lighthouse desktop: 100 in all four categories</li>
+<li>Drafts business emails for your events</li>
+<li>Polite, urgent and apology email tones</li>
+<li>Lighthouse desktop: 100 in all four</li>
 </ul>
 <code>Next.js</code> <code>TypeScript</code> <code>Gemini</code> <code>Playwright</code><br><br>
 <a href="https://jp-kr-schedule-bridge.vercel.app">Demo</a> · <a href="https://github.com/2daKaizen-gun/jp-kr-schedule-bridge">Repo</a>
@@ -111,101 +114,101 @@ Computer Engineering · Exchange at Kyoto Prefectural University (2027) · Aimin
 ## Troubleshooting
 
 <details>
-<summary><b>KOTONA</b> · Deferrals with 「〜かねる」 misread as refusals</summary>
+<summary><b>KOTONA</b> · "We can't decide yet" misread as a refusal</summary>
 <br>
 
-- 「判断いたしかねます」 (a deferral) graded as the strongest refusal
-- Cause: every 「〜かねる」 treated as a refusal regardless of the word before it
-- Fix: split by the preceding word (判断・回答・決定 → deferral, お引き受け → refusal)
-- Result: 0 false alarms on 16 new sentences after the fix
+- 「判断いたしかねます」 ("we can't decide yet") was graded as the strongest kind of refusal
+- Cause: any sentence with 「〜かねる」 ("unable to ~") counted as a refusal, whatever came before it
+- Fix: look at the word before it. "Unable to judge / answer / decide" is a deferral, "unable to accept" is a refusal
+- Result: 0 false warnings on 16 sentences written after the fix
 
 </details>
 
 <details>
-<summary><b>KOTONA</b> · All users sharing one rate limit</summary>
+<summary><b>KOTONA</b> · One heavy user blocked everyone</summary>
 <br>
 
-- The backend's 20-per-minute per-IP limit applied to everyone at once; one user spamming the button got others a 429
-- Cause: every request the backend saw came from the frontend server's IP
-- Fix: frontend forwards the real client IP in X-Forwarded-For; backend trusts it only on requests with a valid API key
-- Result: per-user limits, and the header can't be spoofed from outside to dodge them
+- When one person kept pressing Analyze, other users also got "too many requests" (429) errors
+- Cause: the backend allows 20 requests a minute per IP address, but every request arrived from the frontend server's single address
+- Fix: the frontend passes along the real user's address (X-Forwarded-For), and the backend trusts it only with a valid API key
+- Result: each user has their own limit
 
 </details>
 
 <details>
-<summary><b>KOTONA</b> · Korean and English leaking into Japanese replies</summary>
+<summary><b>KOTONA</b> · Korean and English mixed into Japanese replies</summary>
 <br>
 
-- At Gemini thinking level low, replies mixed Korean and English into the Japanese; 2 of every 3 had to be discarded
-- Fix: thinking level high
-- Side effect: slower responses (20–30 s typical, 79 s observed) against a 90 s timeout
-- Follow-up: timeout raised to 110 s (inside the 120 s server limit), waiting message updated to match
+- AI-written Japanese replies had Korean and English mixed in, and 2 of every 3 had to be thrown away
+- Fix: let Gemini think longer before answering (thinking level low → high)
+- Side effect: responses took 20–30 seconds, up to 79, close to the 90-second limit
+- Follow-up: raised the limit to 110 seconds and updated the waiting message to match
 
 </details>
 
 <details>
-<summary><b>KOTONA</b> · Deciding whether to keep improving the rules</summary>
+<summary><b>KOTONA</b> · Measuring whether the rules were worth improving</summary>
 <br>
 
-- Rules caught only about half of the refusals in new sentences
-- Wrote a test measuring the rules' effect on the final grade (153 sentences)
-- Result: of 2 cases the AI under-graded, the rules fixed 1 → little to gain
-- Prioritized native-speaker review of the labels over rule changes
+- The rules that back up the AI caught only about half of the refusals in new sentences. Keep improving them?
+- Before changing anything, measured how much the rules affect the final result on 153 sentences
+- Result: the AI read 2 refusals too mildly, and the rules corrected 1 of them
+- Decision: little to gain, so a native-speaker check of the labeled answers comes first
 
 </details>
 
 <details>
-<summary><b>Pale Blue Code</b> · A noise peak graded as a top candidate</summary>
+<summary><b>Pale Blue Code</b> · A random flicker rated as a strong planet candidate</summary>
 <br>
 
-- A faint signal (TIC 7318157, BLS power 0.0004) passed all four vetting gates and was graded strong
-- Cause: the gates asked "does it look like a planet?" but never "is it a real detection?"
-- Fix: a significance check before the gates; SDE couldn't separate single transits from noise, so S/N from between-transit scatter is used
-- Threshold 4.0 set from measured values (noise ≤ 3.23, real ≥ 6.00) → the signal is now "not a detection"
+- One very faint flicker in a star's light passed all 4 checks and was rated a strong planet candidate
+- Cause: the checks asked "does it look like a planet?" but never "is it a real signal, not chance?"
+- Fix: a new first step that measures how clearly the signal stands out from the star's usual flicker
+- The cutoff came from real data: random flicker scored 3.23 or less, real signals 6.00 or more, so it is set at 4.0
+- Result: that signal is no longer a candidate
 
 </details>
 
 <details>
-<summary><b>Pale Blue Code</b> · Search targets that were mostly giants</summary>
+<summary><b>Pale Blue Code</b> · Most target stars were poor places to find planets</summary>
 <br>
 
-- Of 50 targets picked by brightness, only 16 could reveal a planet-sized object
-- Cause: around giant stars a small planet's transit is too shallow to detect
-- Fix: target selection for the hunt now favors small stars
-- Result: all 50 are planet-size targets; smallest detectable planet went from 7× to 1–2× Earth
+- Of 50 stars picked by brightness, only 16 could reveal something as small as a planet
+- Cause: most bright stars are very large, so a planet passing in front barely dims them
+- Fix: pick small stars first
+- Result: all 50 can now reveal planet-sized objects, and the smallest findable planet went from 7 times Earth's size to 1–2 times
 
 </details>
 
 <details>
-<summary><b>SkyWear</b> · Forecast dates and times off by 9 hours</summary>
+<summary><b>SkyWear</b> · Forecast times were 9 hours off</summary>
 <br>
 
-- The forecast time string from OpenWeatherMap (dt_txt) was used as local time
-- Cause: dt_txt is UTC, so in Korea and Japan (UTC+9) the "12:00" slot was really 21:00 and days split at 9 a.m.
-- Fix: read the city's UTC offset (city.timezone) and compute local date and time from timestamp + offset (java.time)
-- "Today" is now judged in the city's time zone; forecast tests use real UTC timestamps
+- A forecast labeled 12:00 noon was really for 9 p.m.
+- Cause: the weather API gives times in UTC, and they were shown as if they were Korean or Japanese time
+- Fix: add each city's time difference to get the local date and time
+- "Today" is also decided by that city's local time
 
 </details>
 
 <details>
-<summary><b>SkyWear</b> · Switching cities quickly showed the wrong city</summary>
+<summary><b>SkyWear</b> · Switching cities quickly showed the wrong weather</summary>
 <br>
 
-- Switching Osaka → Tokyo → Kyoto quickly, or refreshing while loading, let an older city's result overwrite the screen
-- Cause: each fetch launched new coroutines without cancelling the previous ones, so a late old response won
-- Fix: keep the in-flight weather and forecast jobs and cancel them before a new fetch
-- Also: reset the selected date to "Now" when it's missing from the reloaded forecast, instead of a blank screen
+- Switching Osaka → Tokyo → Kyoto quickly could leave an earlier city's weather on the Kyoto screen
+- Cause: earlier requests were not cancelled, so a late old result replaced the newest one
+- Fix: cancel any request in progress before asking for a new city
 
 </details>
 
 <details>
-<summary><b>JP-KR Schedule Bridge</b> · Holidays classified wrong</summary>
+<summary><b>JP-KR Schedule Bridge</b> · Workdays and public holidays mixed up</summary>
 <br>
 
-- Name-based rules marked 노동절 and 제헌절 as working days and observances like 節分 and 七夕 as public holidays
-- Also: the same filter logic was copied in three separate places
-- Fix: decide from the Google Calendar event description (공휴일/祝日), one shared filter
-- Unit tests (vitest) for the classification rules
+- Korea's Labor Day and Constitution Day showed as workdays, while Setsubun and Tanabata, which are not days off, showed as holidays
+- Cause: the app guessed from the name of the day
+- Fix: use the public holiday label that Google Calendar provides
+- Merged three copies of the same check into one and added tests
 
 </details>
 
