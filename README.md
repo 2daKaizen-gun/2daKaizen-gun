@@ -103,6 +103,16 @@
 </details>
 
 <details>
+<summary><b>Claude Academy</b> · Claude Code in Action <sub>(2026.12)</sub></summary>
+<br>
+
+<a href="https://academy.claude.com/verify/897ece0ecf4352287f5f1e300ae4dd53"><img src="./assets/badge-claude-code-in-action.png" alt="Claude Code in Action 수료 배지" width="420"></a>
+
+<sub>[수료 확인](https://academy.claude.com/verify/897ece0ecf4352287f5f1e300ae4dd53)</sub>
+
+</details>
+
+<details>
 <summary><b>Claude Academy</b> · AI Fluency for Builders <sub>(2026.12)</sub></summary>
 <br>
 
