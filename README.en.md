@@ -81,6 +81,107 @@ Computer Engineering · Exchange at Kyoto Prefectural University (2027) · Aimin
 | [JP-Dictionary-Bot](https://github.com/2daKaizen-gun/jp-dict-bot) | Analyzes Japanese words and files them in Notion | `Python` `Streamlit` `Gemini` |
 | [survey-auto-summarizer](https://github.com/2daKaizen-gun/survey-auto-summarizer) | Summarizes a multilingual exchange-event survey | `Python` `Gemini` `Sheets API` |
 
+## Troubleshooting
+
+<details>
+<summary><b>KOTONA</b> · "We can't decide yet" misread as a refusal</summary>
+<br>
+
+- Problem: 「判断いたしかねます」 ("we can't decide yet") was graded as the strongest kind of refusal
+- Cause: any sentence with 「〜かねる」 ("unable to ~") counted as a refusal, whatever came before it
+- Fix: look at the word before it. "Unable to judge / answer / decide" is a deferral, "unable to accept" is a refusal
+- Result: 0 false warnings on 16 sentences written after the fix
+
+</details>
+
+<details>
+<summary><b>KOTONA</b> · One heavy user blocked everyone</summary>
+<br>
+
+- Problem: when one person kept pressing Analyze, other users also got "too many requests" (429) errors
+- Cause: the backend allows 20 requests a minute per IP address, but every request arrived from the frontend server's single address
+- Fix: the frontend passes along the real user's address (X-Forwarded-For), and the backend trusts it only with a valid API key
+- Result: each user has their own limit
+
+</details>
+
+<details>
+<summary><b>KOTONA</b> · Korean and English mixed into Japanese replies</summary>
+<br>
+
+- Problem: AI-written Japanese replies had Korean and English mixed in, and 2 of every 3 had to be thrown away
+- Cause: Gemini was set to think only briefly before answering (thinking level low)
+- Fix: switched to high, and raised the timeout from 90 to 110 seconds for the slower responses
+- Result: replies come out in Japanese only, and the longest response seen (79 seconds) fits within the limit
+
+</details>
+
+<details>
+<summary><b>KOTONA</b> · Measuring whether the rules were worth improving</summary>
+<br>
+
+- Problem: the rules that back up the AI caught only about half of the refusals in new sentences, so it was unclear whether to keep working on them
+- Cause: no one knew how much the rules actually changed the final result
+- Fix: wrote a test on 153 sentences that measures how much the rules change the final result
+- Result: the AI read 2 refusals too mildly and the rules corrected 1 → a native-speaker check of the labeled answers comes before more rule work
+
+</details>
+
+<details>
+<summary><b>Pale Blue Code</b> · A random flicker rated as a strong planet candidate</summary>
+<br>
+
+- Problem: one very faint flicker in a star's light passed all 4 checks and was rated a strong planet candidate
+- Cause: the checks asked "does it look like a planet?" but never "is it a real signal, not chance?"
+- Fix: a new first step measures how clearly the signal stands out from the star's usual flicker. The cutoff of 4.0 came from real data (random flicker 3.23 or less, real signals 6.00 or more)
+- Result: that signal is no longer a candidate
+
+</details>
+
+<details>
+<summary><b>Pale Blue Code</b> · Most target stars were poor places to find planets</summary>
+<br>
+
+- Problem: of 50 stars picked by brightness, only 16 could reveal something as small as a planet
+- Cause: most bright stars are very large, so a planet passing in front barely dims them
+- Fix: pick small stars first
+- Result: all 50 can now reveal planet-sized objects, and the smallest findable planet went from 7 times Earth's size to 1–2 times
+
+</details>
+
+<details>
+<summary><b>SkyWear</b> · Forecast times were 9 hours off</summary>
+<br>
+
+- Problem: a forecast labeled 12:00 noon was really for 9 p.m.
+- Cause: the weather API gives times in UTC, and they were shown as if they were Korean or Japanese time
+- Fix: add each city's time difference to get the local date and time. "Today" is also decided by that city's local time
+- Result: tests built from real UTC timestamps show the correct local date and time
+
+</details>
+
+<details>
+<summary><b>SkyWear</b> · Switching cities quickly showed the wrong weather</summary>
+<br>
+
+- Problem: switching Osaka → Tokyo → Kyoto quickly could leave an earlier city's weather on the Kyoto screen
+- Cause: earlier requests were not cancelled, so a late old result replaced the newest one
+- Fix: cancel any request in progress before asking for a new city
+- Result: only the last chosen city's weather is shown
+
+</details>
+
+<details>
+<summary><b>JP-KR Schedule Bridge</b> · Workdays and public holidays mixed up</summary>
+<br>
+
+- Problem: Korea's Labor Day and Constitution Day showed as workdays, while Setsubun and Tanabata, which are not days off, showed as holidays
+- Cause: the app guessed from the name of the day
+- Fix: use the public holiday label that Google Calendar provides, and merge three copies of the same check into one
+- Result: holidays and observances are told apart correctly, and the rules are covered by tests
+
+</details>
+
 ## Awards
 
 | Date | Competition | Result | Project · Role |
@@ -121,106 +222,6 @@ Computer Engineering · Exchange at Kyoto Prefectural University (2027) · Aimin
 <sub>[Verify](https://academy.claude.com/verify/ed0954fe03ae052426374e0e4daea1b4)</sub>
 
 </details>
-## Troubleshooting
-
-<details>
-<summary><b>KOTONA</b> · "We can't decide yet" misread as a refusal</summary>
-<br>
-
-- 「判断いたしかねます」 ("we can't decide yet") was graded as the strongest kind of refusal
-- Cause: any sentence with 「〜かねる」 ("unable to ~") counted as a refusal, whatever came before it
-- Fix: look at the word before it. "Unable to judge / answer / decide" is a deferral, "unable to accept" is a refusal
-- Result: 0 false warnings on 16 sentences written after the fix
-
-</details>
-
-<details>
-<summary><b>KOTONA</b> · One heavy user blocked everyone</summary>
-<br>
-
-- When one person kept pressing Analyze, other users also got "too many requests" (429) errors
-- Cause: the backend allows 20 requests a minute per IP address, but every request arrived from the frontend server's single address
-- Fix: the frontend passes along the real user's address (X-Forwarded-For), and the backend trusts it only with a valid API key
-- Result: each user has their own limit
-
-</details>
-
-<details>
-<summary><b>KOTONA</b> · Korean and English mixed into Japanese replies</summary>
-<br>
-
-- AI-written Japanese replies had Korean and English mixed in, and 2 of every 3 had to be thrown away
-- Fix: let Gemini think longer before answering (thinking level low → high)
-- Side effect: responses took 20–30 seconds, up to 79, close to the 90-second limit
-- Follow-up: raised the limit to 110 seconds and updated the waiting message to match
-
-</details>
-
-<details>
-<summary><b>KOTONA</b> · Measuring whether the rules were worth improving</summary>
-<br>
-
-- The rules that back up the AI caught only about half of the refusals in new sentences. Keep improving them?
-- Before changing anything, measured how much the rules affect the final result on 153 sentences
-- Result: the AI read 2 refusals too mildly, and the rules corrected 1 of them
-- Decision: little to gain, so a native-speaker check of the labeled answers comes first
-
-</details>
-
-<details>
-<summary><b>Pale Blue Code</b> · A random flicker rated as a strong planet candidate</summary>
-<br>
-
-- One very faint flicker in a star's light passed all 4 checks and was rated a strong planet candidate
-- Cause: the checks asked "does it look like a planet?" but never "is it a real signal, not chance?"
-- Fix: a new first step that measures how clearly the signal stands out from the star's usual flicker
-- The cutoff came from real data: random flicker scored 3.23 or less, real signals 6.00 or more, so it is set at 4.0
-- Result: that signal is no longer a candidate
-
-</details>
-
-<details>
-<summary><b>Pale Blue Code</b> · Most target stars were poor places to find planets</summary>
-<br>
-
-- Of 50 stars picked by brightness, only 16 could reveal something as small as a planet
-- Cause: most bright stars are very large, so a planet passing in front barely dims them
-- Fix: pick small stars first
-- Result: all 50 can now reveal planet-sized objects, and the smallest findable planet went from 7 times Earth's size to 1–2 times
-
-</details>
-
-<details>
-<summary><b>SkyWear</b> · Forecast times were 9 hours off</summary>
-<br>
-
-- A forecast labeled 12:00 noon was really for 9 p.m.
-- Cause: the weather API gives times in UTC, and they were shown as if they were Korean or Japanese time
-- Fix: add each city's time difference to get the local date and time
-- "Today" is also decided by that city's local time
-
-</details>
-
-<details>
-<summary><b>SkyWear</b> · Switching cities quickly showed the wrong weather</summary>
-<br>
-
-- Switching Osaka → Tokyo → Kyoto quickly could leave an earlier city's weather on the Kyoto screen
-- Cause: earlier requests were not cancelled, so a late old result replaced the newest one
-- Fix: cancel any request in progress before asking for a new city
-
-</details>
-
-<details>
-<summary><b>JP-KR Schedule Bridge</b> · Workdays and public holidays mixed up</summary>
-<br>
-
-- Korea's Labor Day and Constitution Day showed as workdays, while Setsubun and Tanabata, which are not days off, showed as holidays
-- Cause: the app guessed from the name of the day
-- Fix: use the public holiday label that Google Calendar provides
-- Merged three copies of the same check into one and added tests
-
-</details>
 
 ## Tech Stack
 
@@ -228,7 +229,6 @@ Computer Engineering · Exchange at Kyoto Prefectural University (2027) · Aimin
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![Java](https://img.shields.io/badge/Java-007396?style=flat-square&logo=openjdk&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logo=kotlin&logoColor=white)
-![Swift](https://img.shields.io/badge/Swift-F05138?style=flat-square&logo=swift&logoColor=white)
 ![React](https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black)
 ![Next.js](https://img.shields.io/badge/Next.js-000?style=flat-square&logo=nextdotjs&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white)
