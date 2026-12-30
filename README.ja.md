@@ -8,7 +8,7 @@
 ![JLPT](https://img.shields.io/badge/JLPT-N2-E60012?style=flat-square)
 ![Location](https://img.shields.io/badge/Seoul_→_Kyoto_2027-4285F4?style=flat-square&logo=googlemaps&logoColor=white)
 
-コンピュータ工学科 · 2027 京都府立大学 交換留学予定 · 日本での就職を準備中
+コンピュータ工学科 · 2027 京都府立大学 交換留学予定 · 日本での就職に向けて準備中
 
 </div>
 
@@ -47,11 +47,11 @@
 <td width="50%" valign="top">
 <a href="https://github.com/2daKaizen-gun/skywear"><img src="./assets/skywear.png" alt="SkyWear"></a>
 <h3>SkyWear <sub><code>個人開発</code></sub></h3>
-<b>韓日旅行の天気比較・服装提案アプリ</b>
+<b>日韓旅行の天気比較・服装提案アプリ</b>
 <ul>
 <li>2 都市の現在の天気と 5 日間予報を比較</li>
 <li>体感温度を反映した 8 段階の服装提案</li>
-<li>毎日 08:00 の通知、3°C 以上の変化も通知</li>
+<li>毎日 08:00 と 3°C 以上の気温変化時に通知</li>
 <li>日本語・韓国語・英語、ダークモード対応</li>
 </ul>
 <code>Kotlin</code> <code>Jetpack Compose</code> <code>Hilt</code> <code>Room</code> <code>WorkManager</code><br><br>
@@ -60,7 +60,7 @@
 <td width="50%" valign="top">
 <a href="https://jp-kr-schedule-bridge.vercel.app"><img src="./assets/schedule-bridge.png" alt="JP-KR Schedule Bridge"></a>
 <h3>JP-KR Schedule Bridge <sub><code>個人開発</code></sub></h3>
-<b>韓日の祝日比較カレンダー</b>
+<b>日韓の祝日比較カレンダー</b>
 <ul>
 <li>片方の国だけが休みの日を強調表示</li>
 <li>予定に合わせたビジネスメールの下書き</li>
