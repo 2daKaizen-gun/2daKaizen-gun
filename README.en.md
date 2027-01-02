@@ -172,6 +172,28 @@ Computer Engineering · Exchange at Kyoto Prefectural University (2027) · Aimin
 </details>
 
 <details>
+<summary><b>冴え (Sae)</b> · The stimulus came in the same rhythm every time</summary>
+<br>
+
+- Problem: every test used the same waiting times in the same order, so a user could learn the rhythm and tap early
+- Cause: the random seed that sets the waiting times was a constant
+- Fix: use a new seed for each test, and save the actual waiting times with the results
+- Result: the saved records of two tests run after the fix show different waiting times
+
+</details>
+
+<details>
+<summary><b>冴え (Sae)</b> · Test conditions changed with light and dark mode</summary>
+<br>
+
+- Problem: in light mode the green stimulus had only 1.74:1 contrast with the idle screen, so it was hard to notice
+- Cause: the test screen followed the light/dark setting, so the stimulus contrast changed with it
+- Fix: keep the test screen navy in both modes, and make the stimulus a circle that fills with cyan
+- Result: contrast went from 1.74:1 to 9.94:1 and is the same in both modes. Not yet checked on a real iPhone display
+
+</details>
+
+<details>
 <summary><b>JP-KR Schedule Bridge</b> · Workdays and public holidays mixed up</summary>
 <br>
 
@@ -229,6 +251,7 @@ Computer Engineering · Exchange at Kyoto Prefectural University (2027) · Aimin
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![Java](https://img.shields.io/badge/Java-007396?style=flat-square&logo=openjdk&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logo=kotlin&logoColor=white)
+![Swift](https://img.shields.io/badge/Swift-F05138?style=flat-square&logo=swift&logoColor=white)
 ![React](https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black)
 ![Next.js](https://img.shields.io/badge/Next.js-000?style=flat-square&logo=nextdotjs&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white)

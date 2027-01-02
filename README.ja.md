@@ -172,6 +172,28 @@
 </details>
 
 <details>
+<summary><b>冴え (Sae)</b> · 刺激が毎回同じリズムで出る</summary>
+<br>
+
+- 問題：テストのたびに刺激が同じ間隔で出るため、リズムを覚えると先に押せてしまう状態
+- 原因：間隔を決める乱数のシードが固定値
+- 対応：テストごとに新しいシードを使い、実際の間隔も記録に保存
+- 結果：修正後に続けて行った 2 回のテストで、間隔が互いに異なることを保存された記録で確認
+
+</details>
+
+<details>
+<summary><b>冴え (Sae)</b> · 画面モードによって測定条件が変わる</summary>
+<br>
+
+- 問題：ライトモードでは緑の刺激と待機画面の明るさのコントラストが 1.74:1 しかなく、刺激が目立たない
+- 原因：テスト画面の色がライト・ダークの設定に従うため、刺激のコントラストも設定によって変化
+- 対応：テスト画面をモードに関係なく紺色に固定し、刺激はシアンで塗りつぶされる円に変更
+- 結果：コントラストは 1.74:1 → 9.94:1、どのモードでも同じ条件で測定。実機の iPhone の画面では未確認
+
+</details>
+
+<details>
 <summary><b>JP-KR Schedule Bridge</b> · 平日と祝日を間違えて分類</summary>
 <br>
 
@@ -229,6 +251,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![Java](https://img.shields.io/badge/Java-007396?style=flat-square&logo=openjdk&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logo=kotlin&logoColor=white)
+![Swift](https://img.shields.io/badge/Swift-F05138?style=flat-square&logo=swift&logoColor=white)
 ![React](https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black)
 ![Next.js](https://img.shields.io/badge/Next.js-000?style=flat-square&logo=nextdotjs&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white)

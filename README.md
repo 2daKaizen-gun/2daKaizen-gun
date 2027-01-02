@@ -172,6 +172,28 @@
 </details>
 
 <details>
+<summary><b>冴え (Sae)</b> · 매번 같은 박자로 나오는 자극</summary>
+<br>
+
+- 문제: 테스트를 할 때마다 자극이 똑같은 간격으로 나와, 박자를 외우면 미리 누를 수 있는 상태
+- 원인: 간격을 정하는 난수의 시드가 고정값
+- 해결: 테스트마다 새 시드를 쓰고, 실제로 쓴 간격을 기록에 함께 저장
+- 결과: 수정 후 연속 두 번의 테스트에서 간격이 서로 다른 것을 저장된 기록으로 확인
+
+</details>
+
+<details>
+<summary><b>冴え (Sae)</b> · 화면 모드에 따라 달라지는 측정 조건</summary>
+<br>
+
+- 문제: 라이트 모드에서 초록 자극과 대기 화면의 밝기 대비가 1.74:1뿐이라 자극이 눈에 잘 띄지 않음
+- 원인: 테스트 화면 색이 라이트·다크 설정을 따라가, 설정에 따라 자극의 대비도 달라짐
+- 해결: 테스트 화면을 모드와 상관없이 남색으로 고정하고, 자극은 시안색으로 채워지는 원으로 변경
+- 결과: 대비 1.74:1 → 9.94:1, 어느 모드에서나 같은 조건으로 측정. 실제 iPhone 화면에서는 아직 미확인
+
+</details>
+
+<details>
 <summary><b>JP-KR Schedule Bridge</b> · 평일과 공휴일을 잘못 구분</summary>
 <br>
 
@@ -229,6 +251,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![Java](https://img.shields.io/badge/Java-007396?style=flat-square&logo=openjdk&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logo=kotlin&logoColor=white)
+![Swift](https://img.shields.io/badge/Swift-F05138?style=flat-square&logo=swift&logoColor=white)
 ![React](https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black)
 ![Next.js](https://img.shields.io/badge/Next.js-000?style=flat-square&logo=nextdotjs&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white)
