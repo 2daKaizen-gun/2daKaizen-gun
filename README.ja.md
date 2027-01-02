@@ -58,17 +58,17 @@
 <a href="https://github.com/2daKaizen-gun/skywear">Repo</a>
 </td>
 <td width="50%" valign="top">
-<a href="https://jp-kr-schedule-bridge.vercel.app"><img src="./assets/schedule-bridge.png" alt="JP-KR Schedule Bridge"></a>
-<h3>JP-KR Schedule Bridge <sub><code>個人開発</code></sub></h3>
-<b>日韓の祝日比較カレンダー</b>
+<a href="https://github.com/2daKaizen-gun/sae"><img src="./assets/sae.png" alt="Sae"></a>
+<h3>冴え (Sae) <sub><code>個人開発</code></sub></h3>
+<b>反応時間で毎日の冴えを測る iOS アプリ</b>
 <ul>
-<li>片方の国だけが休みの日を強調表示</li>
-<li>予定に合わせたビジネスメールの下書き</li>
-<li>丁寧・緊急・お詫びの 3 つのトーン</li>
-<li>Lighthouse デスクトップ 4 項目 100 点</li>
+<li>約 80 秒の反応テストで 0–100 点を記録</li>
+<li>測定 1 回で星ひとつ、集めると星座が完成</li>
+<li>習慣をひとつ変え、ふだんの測定と比較</li>
+<li>テスト 241 件、検証はシミュレータのみ</li>
 </ul>
-<code>Next.js</code> <code>TypeScript</code> <code>Gemini</code> <code>Playwright</code><br><br>
-<a href="https://jp-kr-schedule-bridge.vercel.app">Demo</a> · <a href="https://github.com/2daKaizen-gun/jp-kr-schedule-bridge">Repo</a>
+<code>Swift</code> <code>SwiftUI</code> <code>SwiftData</code> <code>HealthKit</code> <code>CoreMotion</code><br><br>
+<a href="https://github.com/2daKaizen-gun/sae">Repo</a>
 </td>
 </tr>
 </table>
@@ -77,7 +77,7 @@
 
 | プロジェクト | 概要 | 技術 |
 |---|---|---|
-| [冴え (Sae)](https://github.com/2daKaizen-gun/sae) | 反応時間で覚醒度を測る iOS アプリ | `Swift` `SwiftUI` |
+| [JP-KR Schedule Bridge](https://github.com/2daKaizen-gun/jp-kr-schedule-bridge) · [Demo](https://jp-kr-schedule-bridge.vercel.app) | 日韓の祝日比較カレンダーとメールの下書き | `Next.js` `TypeScript` `Gemini` |
 | [JP-Dictionary-Bot](https://github.com/2daKaizen-gun/jp-dict-bot) | 日本語の単語を分析し Notion に自動で整理 | `Python` `Streamlit` `Gemini` |
 | [survey-auto-summarizer](https://github.com/2daKaizen-gun/survey-auto-summarizer) | 国際交流イベントの多言語アンケートを要約 | `Python` `Gemini` `Sheets API` |
 

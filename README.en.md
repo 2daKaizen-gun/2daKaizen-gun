@@ -58,17 +58,17 @@ Computer Engineering · Exchange at Kyoto Prefectural University (2027) · Aimin
 <a href="https://github.com/2daKaizen-gun/skywear">Repo</a>
 </td>
 <td width="50%" valign="top">
-<a href="https://jp-kr-schedule-bridge.vercel.app"><img src="./assets/schedule-bridge.png" alt="JP-KR Schedule Bridge"></a>
-<h3>JP-KR Schedule Bridge <sub><code>Solo</code></sub></h3>
-<b>Korea–Japan holiday calendar</b>
+<a href="https://github.com/2daKaizen-gun/sae"><img src="./assets/sae.png" alt="Sae"></a>
+<h3>冴え (Sae) <sub><code>Solo</code></sub></h3>
+<b>Daily alertness tracker for iOS</b>
 <ul>
-<li>Highlights days off in only one country</li>
-<li>Drafts business emails for your events</li>
-<li>Polite, urgent and apology email tones</li>
-<li>Lighthouse desktop: 100 in all four</li>
+<li>Scores 0–100 from a ~80-second reaction test</li>
+<li>Each test adds a star to a constellation</li>
+<li>Change one habit, compare with your usual</li>
+<li>241 tests, verified on the simulator only</li>
 </ul>
-<code>Next.js</code> <code>TypeScript</code> <code>Gemini</code> <code>Playwright</code><br><br>
-<a href="https://jp-kr-schedule-bridge.vercel.app">Demo</a> · <a href="https://github.com/2daKaizen-gun/jp-kr-schedule-bridge">Repo</a>
+<code>Swift</code> <code>SwiftUI</code> <code>SwiftData</code> <code>HealthKit</code> <code>CoreMotion</code><br><br>
+<a href="https://github.com/2daKaizen-gun/sae">Repo</a>
 </td>
 </tr>
 </table>
@@ -77,7 +77,7 @@ Computer Engineering · Exchange at Kyoto Prefectural University (2027) · Aimin
 
 | Project | Description | Stack |
 |---|---|---|
-| [冴え (Sae)](https://github.com/2daKaizen-gun/sae) | Reaction-time alertness tracker for iOS | `Swift` `SwiftUI` |
+| [JP-KR Schedule Bridge](https://github.com/2daKaizen-gun/jp-kr-schedule-bridge) · [Demo](https://jp-kr-schedule-bridge.vercel.app) | Korea–Japan holiday calendar with email drafts | `Next.js` `TypeScript` `Gemini` |
 | [JP-Dictionary-Bot](https://github.com/2daKaizen-gun/jp-dict-bot) | Analyzes Japanese words and files them in Notion | `Python` `Streamlit` `Gemini` |
 | [survey-auto-summarizer](https://github.com/2daKaizen-gun/survey-auto-summarizer) | Summarizes a multilingual exchange-event survey | `Python` `Gemini` `Sheets API` |
 
