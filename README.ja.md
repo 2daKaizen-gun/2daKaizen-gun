@@ -32,15 +32,15 @@
 <td width="50%" valign="top">
 <a href="https://pale-blue-code.vercel.app"><img src="./assets/pale-blue-code.png" alt="Pale Blue Code"></a>
 <h3>Pale Blue Code <sub><code>個人開発</code></sub></h3>
-<b>NASA の望遠鏡データで新しい惑星を探す</b>
+<b>NASA のデータで惑星を探し宇宙を学ぶアプリ</b>
 <ul>
 <li>星の光が一瞬暗くなる現象から惑星を探索</li>
-<li>小さな恒星 328 個を調査、新候補は 0 個</li>
-<li>疑わしい信号 55 件は装置による偽信号</li>
+<li>恒星 328 個を調査、偽信号 55 件、候補 0 個</li>
 <li>太陽系・重力・ブラックホールの 3D 教材</li>
+<li>地球周辺の古いロケット 391 個を 3D 表示</li>
 </ul>
 <code>React</code> <code>Three.js</code> <code>GLSL</code> <code>FastAPI</code> <code>Python</code><br><br>
-<a href="https://pale-blue-code.vercel.app">Demo</a> · <a href="https://github.com/2daKaizen-gun/pale-blue-code">Repo</a>
+<a href="https://pale-blue-code.vercel.app">Demo</a> · <a href="https://pale-blue-code.vercel.app/hunt/results">調査結果</a> · <a href="https://github.com/2daKaizen-gun/pale-blue-code">Repo</a>
 </td>
 </tr>
 <tr>
@@ -145,7 +145,7 @@
 - 問題：明るい順に選んだ恒星 50 個のうち、惑星サイズまで見つけられるものは 16 個だけ
 - 原因：明るい星の多くはとても大きな星で、惑星が前を横切っても光がほとんど減らない
 - 対応：小さな星から選ぶように基準を変更
-- 結果：50 個すべてで惑星サイズまで確認可能。見つけられる最小の惑星も地球の 7 倍 → 1〜2 倍の大きさに
+- 結果：計算上は 50 個すべてで惑星サイズまで確認可能。その後に調べた 328 個の実際のデータで測ると、見つけられる最小の惑星は中央値で地球の 4.7 倍。地球サイズまで見つけられる星は 22 個
 
 </details>
 

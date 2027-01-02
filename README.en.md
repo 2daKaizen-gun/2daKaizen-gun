@@ -32,15 +32,15 @@ Computer Engineering · Exchange at Kyoto Prefectural University (2027) · Aimin
 <td width="50%" valign="top">
 <a href="https://pale-blue-code.vercel.app"><img src="./assets/pale-blue-code.png" alt="Pale Blue Code"></a>
 <h3>Pale Blue Code <sub><code>Solo</code></sub></h3>
-<b>Planet search in NASA telescope data</b>
+<b>Planet search and space lessons, NASA data</b>
 <ul>
 <li>Finds planets by brief dips in starlight</li>
-<li>328 small stars checked, 0 new candidates</li>
-<li>55 odd signals traced to the telescope</li>
+<li>328 stars, 55 false signals, 0 candidates</li>
 <li>3D solar system, gravity and black hole</li>
+<li>391 old rocket bodies around Earth in 3D</li>
 </ul>
 <code>React</code> <code>Three.js</code> <code>GLSL</code> <code>FastAPI</code> <code>Python</code><br><br>
-<a href="https://pale-blue-code.vercel.app">Demo</a> · <a href="https://github.com/2daKaizen-gun/pale-blue-code">Repo</a>
+<a href="https://pale-blue-code.vercel.app">Demo</a> · <a href="https://pale-blue-code.vercel.app/hunt/results">Results</a> · <a href="https://github.com/2daKaizen-gun/pale-blue-code">Repo</a>
 </td>
 </tr>
 <tr>
@@ -145,7 +145,7 @@ Computer Engineering · Exchange at Kyoto Prefectural University (2027) · Aimin
 - Problem: of 50 stars picked by brightness, only 16 could reveal something as small as a planet
 - Cause: most bright stars are very large, so a planet passing in front barely dims them
 - Fix: pick small stars first
-- Result: all 50 can now reveal planet-sized objects, and the smallest findable planet went from 7 times Earth's size to 1–2 times
+- Result: by calculation, all 50 can now reveal planet-sized objects. Measured later on the real data of all 328 stars searched, the smallest findable planet was 4.7 times Earth's size at the median star, and 22 stars could have shown an Earth-sized one
 
 </details>
 

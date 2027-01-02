@@ -32,15 +32,15 @@
 <td width="50%" valign="top">
 <a href="https://pale-blue-code.vercel.app"><img src="./assets/pale-blue-code.png" alt="Pale Blue Code"></a>
 <h3>Pale Blue Code <sub><code>개인</code></sub></h3>
-<b>NASA 우주망원경 데이터로 새 행성 찾기</b>
+<b>NASA 데이터로 새 행성을 찾고 우주를 배우는 웹 앱</b>
 <ul>
 <li>별빛이 잠깐 어두워지는 순간으로 행성 탐색</li>
-<li>작은 별 328개 조사, 새 행성 후보 0개</li>
-<li>의심 신호 55건은 장비가 만든 가짜로 확인</li>
+<li>별 328개 조사, 의심 신호 55건은 가짜, 후보 0개</li>
 <li>태양계·중력·블랙홀 3D 학습 화면</li>
+<li>지구 주변 로켓 잔해 391개의 궤도를 3D로 표시</li>
 </ul>
 <code>React</code> <code>Three.js</code> <code>GLSL</code> <code>FastAPI</code> <code>Python</code><br><br>
-<a href="https://pale-blue-code.vercel.app">Demo</a> · <a href="https://github.com/2daKaizen-gun/pale-blue-code">Repo</a>
+<a href="https://pale-blue-code.vercel.app">Demo</a> · <a href="https://pale-blue-code.vercel.app/hunt/results">조사 결과</a> · <a href="https://github.com/2daKaizen-gun/pale-blue-code">Repo</a>
 </td>
 </tr>
 <tr>
@@ -145,7 +145,7 @@
 - 문제: 밝은 순서로 고른 별 50개 중, 행성 크기까지 찾아낼 수 있는 별은 16개뿐
 - 원인: 밝은 별은 대부분 아주 큰 별이라, 행성이 앞을 지나도 빛이 거의 줄지 않음
 - 해결: 작은 별부터 고르도록 기준 변경
-- 결과: 50개 모두 행성 크기까지 확인 가능. 찾을 수 있는 가장 작은 행성도 지구의 7배 → 1~2배 크기
+- 결과: 계산상 50개 모두 행성 크기까지 확인 가능. 이후 조사한 328개의 실제 데이터로 재 보니, 찾을 수 있는 가장 작은 행성은 중앙값이 지구의 4.7배. 지구 크기까지 찾을 수 있는 별은 22개
 
 </details>
 
